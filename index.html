@@ -31,7 +31,7 @@
   .logo { font-weight: 800; font-size: 22px; letter-spacing: 2px; line-height: 1.2; text-shadow: 0 0 10px rgba(179, 157, 219, 0.5); }
   .logo span { color: #b39ddb; }
   .slogan { font-size: 11px; color: #9a9aa8; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
-  .cart-btn { background: #1a1a22; color: #fff; border: 1px solid #33333d; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: .15s; }
+  .cart-btn { background: #1a1a22; color: #fff; border: 1px solid #33333d; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: .15s; position: relative; }
   .cart-btn:hover { background: #2f2f3a; border-color: #b39ddb; box-shadow: 0 0 15px rgba(179, 157, 219, 0.3); }
   .badge { background: #b39ddb; color: #0f0f12; font-weight: 700; border-radius: 20px; padding: 1px 8px; font-size: 13px; }
 
@@ -53,30 +53,32 @@
   .hero-btn { background: #b39ddb; color: #0f0f12; border: none; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: .2s; text-transform: uppercase; letter-spacing: 1px; position: relative; }
   .hero-btn:hover { background: #c9b8e8; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(179, 157, 219, 0.3); }
 
-  /* Снег на кнопке */
+  /* Снежная шапка для кнопок */
   .hero-btn::after, .add-btn::after, .checkout-btn::after, .cart-btn::after {
-    content: '❄ ❄ ❄';
+    content: '';
     position: absolute;
-    top: -12px;
+    top: -15px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 16px;
-    color: #fff;
-    opacity: 0.9;
-    text-shadow: 0 0 8px rgba(255,255,255,0.8);
+    width: 100%;
+    height: 25px;
+    background-image: url('https://cdn.vectorstock.com/i/500p/87/48/set-of-snow-icicles-cap-isolated-vector-19688748.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center top;
     pointer-events: none;
-    white-space: nowrap;
-    letter-spacing: 2px;
+    z-index: 10;
+    opacity: 0.9;
   }
 
-  /* Огромные Дед Мороз и Елочка */
+  /* Дед Мороз и Елочка (картинки) */
   .decorations { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
   .tree { 
     position: absolute; 
     bottom: 0; 
-    left: 2%; 
-    font-size: 300px; /* Огромная елка */
-    line-height: 0.8;
+    left: -2%; 
+    width: 350px;
+    height: auto;
     opacity: 0.9; 
     animation: treeSway 4s ease-in-out infinite alternate; 
     filter: drop-shadow(0 0 30px rgba(0,255,100,0.3));
@@ -84,9 +86,9 @@
   .santa { 
     position: absolute; 
     bottom: 0; 
-    right: 2%; 
-    font-size: 250px; /* Огромный Дед Мороз */
-    line-height: 0.8;
+    right: -2%; 
+    width: 300px;
+    height: auto;
     opacity: 0.9; 
     animation: santaJump 3s ease-in-out infinite alternate; 
     filter: drop-shadow(0 0 30px rgba(255,0,0,0.3));
@@ -98,7 +100,7 @@
   #catalog-screen { padding: 100px 0 80px; position: relative; z-index: 1; }
   .catalog-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 40px 30px; }
   .catalog-title { font-size: 32px; font-weight: 800; display: flex; align-items: center; gap: 16px; }
-  .back-btn { background: transparent; color: #b39ddb; border: 1px solid #b39ddb; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; transition: .15s; display: flex; align-items: center; gap: 6px; position: relative; }
+  .back-btn { background: transparent; color: #b39ddb; border: 1px solid #b39ddb; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; transition: .15s; display: flex; align-items: center; gap: 6px; }
   .back-btn:hover { background: rgba(179, 157, 219, 0.1); }
   
   .filters { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -114,7 +116,7 @@
     backdrop-filter: blur(10px); 
     border: 1px solid rgba(255, 255, 255, 0.05); 
     border-radius: 20px; 
-    overflow: hidden; 
+    overflow: visible; 
     display: flex; 
     flex-direction: column; 
     position: relative;
@@ -129,22 +131,24 @@
 
   .card:hover { border-color: #b39ddb; box-shadow: 0 20px 40px rgba(0,0,0,.8), 0 0 20px rgba(179, 157, 219, 0.15); transform: translateY(-5px); }
 
-  .card-img { height: 240px; display: flex; align-items: center; justify-content: center; font-size: 80px; background: linear-gradient(135deg, #1c1c24, #24242e); position: relative; }
-  
-  /* Снег на карточках (верхний край) */
+  /* Снежная шапка на карточках */
   .card::before {
     content: '';
     position: absolute;
-    top: -5px;
-    left: 0;
-    width: 100%;
-    height: 30px;
-    background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.2) 60%, transparent 100%);
+    top: -20px;
+    left: -5%;
+    width: 110%;
+    height: 35px;
+    background-image: url('https://cdn.vectorstock.com/i/500p/87/48/set-of-snow-icicles-cap-isolated-vector-19688748.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center top;
     pointer-events: none;
-    z-index: 2;
-    border-radius: 20px 20px 0 0;
+    z-index: 10;
+    opacity: 0.9;
   }
 
+  .card-img { height: 240px; display: flex; align-items: center; justify-content: center; font-size: 80px; background: linear-gradient(135deg, #1c1c24, #24242e); border-radius: 20px 20px 0 0; overflow: hidden; }
   .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 1; }
   .card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #b39ddb; margin-bottom: 8px; font-weight: 600; }
   .card-title { font-weight: 600; margin-bottom: 12px; font-size: 16px; line-height: 1.4; }
@@ -219,13 +223,15 @@
     .grid { padding: 0 20px; grid-template-columns: 1fr 1fr; gap: 16px; }
     .card-img { height: 160px; font-size: 50px; }
     #catalog-screen { padding-top: 90px; }
-    .tree { font-size: 150px; left: 0; }
-    .santa { font-size: 120px; right: 0; }
+    .tree { width: 150px; }
+    .santa { width: 120px; }
+    .hero-btn::after, .add-btn::after, .checkout-btn::after, .cart-btn::after { background-size: cover; height: 15px; top: -10px; }
+    .card::before { height: 20px; top: -15px; }
   }
   @media (max-width: 480px) {
     .grid { grid-template-columns: 1fr; }
-    .tree { font-size: 100px; }
-    .santa { font-size: 80px; }
+    .tree { width: 100px; }
+    .santa { width: 80px; }
   }
 </style>
 </head>
@@ -238,15 +244,15 @@
     <div class="logo">BRATUS WEAR<span>.</span></div>
     <div class="slogan">Зимняя коллекция</div>
   </div>
-  <button class="cart-btn" onclick="openCart()" style="position: relative;">
+  <button class="cart-btn" onclick="openCart()">
     🛒 Корзина <span class="badge" id="cartCount">0</span>
   </button>
 </header>
 
 <section id="hero-screen" class="screen active">
   <div class="decorations">
-    <div class="tree">🎄</div>
-    <div class="santa">🎅</div>
+    <img src="https://png.pngtree.com/png-clipart/20241216/original/pngtree-christmas-tree-and-gift-png-image_17951453.png" class="tree" alt="Елка">
+    <img src="https://i.pinimg.com/originals/9b/80/d2/9b80d20b418959fcec1f5bcd10352386.jpg" class="santa" alt="Дед Мороз">
   </div>
   <div class="hero-content">
     <div class="hero-tag">Новая коллекция 2026</div>
