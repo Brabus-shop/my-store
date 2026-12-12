@@ -184,7 +184,7 @@
   .empty { text-align: center; color: #6a6a78; padding: 50px 0; font-size: 15px; }
   .empty span { font-size: 40px; display: block; margin-bottom: 12px; }
 
-  /* Форма оформления */
+  /* Модальное окно (Форма) */
   .modal {
     position: fixed; inset: 0;
     background: rgba(0,0,0,.7);
@@ -245,7 +245,6 @@
 <div class="filters" id="filters"></div>
 <div class="grid" id="grid"></div>
 
-<!-- Корзина -->
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 <div class="cart-panel" id="cartPanel">
   <div class="cart-header">
@@ -259,7 +258,6 @@
   </div>
 </div>
 
-<!-- Окно с формой -->
 <div class="modal" id="modal">
   <div class="modal-content">
     <div class="modal-title">Оформление заказа</div>
@@ -384,7 +382,6 @@ function closeCart() {
   document.getElementById('overlay').classList.remove('open');
 }
 
-// Логика формы
 function openModal() {
   if (Object.keys(cart).length === 0) return;
   closeCart();
@@ -433,7 +430,6 @@ async function submitOrder() {
     updateCart();
     closeModal();
     
-    // Очистка полей
     document.getElementById('orderName').value = '';
     document.getElementById('orderPhone').value = '';
     document.getElementById('orderAddress').value = '';
@@ -448,3 +444,4 @@ updateCart();
 </script>
 </body>
 </html>
+<!-- ФОРМА ДОБАВЛЕНА -->
