@@ -183,6 +183,54 @@
   .checkout-btn:hover { background: #4ade6e; }
   .empty { text-align: center; color: #6a6a78; padding: 50px 0; font-size: 15px; }
   .empty span { font-size: 40px; display: block; margin-bottom: 12px; }
+
+  /* Форма оформления */
+  .modal {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    padding: 20px;
+  }
+  .modal.open { display: flex; }
+  .modal-content {
+    background: #17171c;
+    border: 1px solid #26262e;
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%;
+    max-width: 400px;
+  }
+  .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 13px; color: #9a9aa8; margin-bottom: 6px; }
+  .form-group input {
+    width: 100%;
+    background: #0f0f12;
+    border: 1px solid #33333d;
+    color: #e8e8ed;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+  }
+  .form-group input:focus { border-color: #b39ddb; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 24px; }
+  .modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-cancel { background: #26262e; color: #e8e8ed; }
+  .btn-cancel:hover { background: #33333d; }
+  .btn-submit { background: #34c759; color: #0f0f12; }
+  .btn-submit:hover { background: #4ade6e; }
 </style>
 </head>
 <body>
@@ -197,6 +245,7 @@
 <div class="filters" id="filters"></div>
 <div class="grid" id="grid"></div>
 
+<!-- Корзина -->
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 <div class="cart-panel" id="cartPanel">
   <div class="cart-header">
@@ -206,7 +255,30 @@
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-footer">
     <div class="cart-total"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
-    <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+    <button class="checkout-btn" onclick="openModal()">Оформить заказ</button>
+  </div>
+</div>
+
+<!-- Окно с формой -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="modal-title">Оформление заказа</div>
+    <div class="form-group">
+      <label>Ваше имя</label>
+      <input type="text" id="orderName" placeholder="Иван Иванов">
+    </div>
+    <div class="form-group">
+      <label>Телефон</label>
+      <input type="tel" id="orderPhone" placeholder="+7 999 123-45-67">
+    </div>
+    <div class="form-group">
+      <label>Адрес ближайшего пункта Авито</label>
+      <input type="text" id="orderAddress" placeholder="ул. Ленина, д. 10">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Отмена</button>
+      <button class="btn-submit" onclick="submitOrder()">Подтвердить</button>
+    </div>
   </div>
 </div>
 
@@ -312,19 +384,40 @@ function closeCart() {
   document.getElementById('overlay').classList.remove('open');
 }
 
-async function checkout() {
+// Логика формы
+function openModal() {
   if (Object.keys(cart).length === 0) return;
-  
+  closeCart();
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+async function submitOrder() {
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  const address = document.getElementById('orderAddress').value.trim();
+
+  if (!name || !phone || !address) {
+    alert('Пожалуйста, заполните все поля!');
+    return;
+  }
+
   let message = "🛒 *Новый заказ!*\n\n";
   for (let id in cart) {
     const p = products.find(x => x.id == id);
     message += `• ${p.title} — ${cart[id]} шт.\n`;
   }
-  message += `\n💰 *Итого:* ${document.getElementById('cartTotal').textContent}`;
-  
+  message += `\n💰 *Итого:* ${document.getElementById('cartTotal').textContent}\n`;
+  message += `\n👤 *Имя:* ${name}\n`;
+  message += `📞 *Тел:* ${phone}\n`;
+  message += `📍 *Авито:* ${address}`;
+
   const token = "9260419081:AAGqig4j-XNQJzV2RTTJo4RKCqMew4CtQOo";
   const chatId = "8967776220";
-  
+
   try {
     await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
@@ -335,12 +428,17 @@ async function checkout() {
         parse_mode: 'Markdown' 
       })
     });
-    alert('Заказ отправлен! Я свяжусь с тобой.');
+    alert('Заказ успешно оформлен! Я свяжусь с вами в ближайшее время.');
     cart = {};
     updateCart();
-    closeCart();
+    closeModal();
+    
+    // Очистка полей
+    document.getElementById('orderName').value = '';
+    document.getElementById('orderPhone').value = '';
+    document.getElementById('orderAddress').value = '';
   } catch (e) {
-    alert('Ошибка при отправке. Попробуй еще раз.');
+    alert('Ошибка при отправке. Проверьте интернет и попробуйте снова.');
   }
 }
 
