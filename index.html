@@ -404,4 +404,71 @@ function closeCart() {
   document.getElementById('overlay').classList.remove('open');
 }
 
-function open
+function openModal() {
+  if (Object.keys(cart).length === 0) return;
+  closeCart();
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function selectMessenger(messenger) {
+  selectedMessenger = messenger;
+  document.querySelectorAll('.messenger-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById(`btn-${messenger.toLowerCase()}`).classList.add('active');
+}
+
+async function submitOrder() {
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  const username = document.getElementById('orderUsername').value.trim();
+  const address = document.getElementById('orderAddress').value.trim();
+
+  if (!name || !phone || !username || !address) {
+    alert('Пожалуйста, заполните все поля!');
+    return;
+  }
+
+  let message = "🛒 *Новый заказ!* ❄️\n\n";
+  for (let key in cart) {
+    const [id, size] = key.split('_');
+    const p = products.find(x => x.id == id);
+    if (p) message += `• ${p.title} (Размер: ${size}) — ${cart[key]} шт.\n`;
+  }
+  message += `\n💰 *Итого:* ${document.getElementById('cartTotal').textContent}\n`;
+  message += `\n👤 *Имя:* ${name}\n`;
+  message += `📞 *Тел:* ${phone}\n`;
+  message += `💬 *Связь:* ${selectedMessenger} (${username})\n`;
+  message += `📍 *Авито:* ${address}`;
+
+  const token = "9260419081:AAGqig4j-XNQJzV2RTTJo4RKCqMew4CtQOo";
+  const chatId = "8967776220";
+
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: 'Markdown' })
+    });
+    alert('Заказ успешно оформлен! Я свяжусь с вами.');
+    cart = {};
+    updateCart();
+    closeModal();
+    document.getElementById('orderName').value = '';
+    document.getElementById('orderPhone').value = '';
+    document.getElementById('orderUsername').value = '';
+    document.getElementById('orderAddress').value = '';
+    selectMessenger('Telegram');
+  } catch (e) {
+    alert('Ошибка при отправке. Проверьте интернет.');
+  }
+}
+
+renderFilters();
+renderGrid();
+updateCart();
+</script>
+</body>
+</html>
