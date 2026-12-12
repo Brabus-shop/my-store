@@ -23,8 +23,10 @@
     top: 0;
     z-index: 10;
   }
-  .logo { font-weight: 800; font-size: 20px; letter-spacing: 2px; }
+  .logo-wrapper { display: flex; flex-direction: column; }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: 2px; line-height: 1.2; }
   .logo span { color: #b39ddb; }
+  .slogan { font-size: 11px; color: #7a7a8a; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
   .cart-btn {
     background: #26262e;
     color: #fff;
@@ -168,7 +170,10 @@
 <body>
 
 <header>
-  <div class="logo">CLOTH<span>.</span></div>
+  <div class="logo-wrapper">
+    <div class="logo">BRATUS WEAR<span>.</span></div>
+    <div class="slogan">Одежда с характером</div>
+  </div>
   <button class="cart-btn" onclick="openCart()">
     🛒 Корзина <span class="badge" id="cartCount">0</span>
   </button>
@@ -213,7 +218,6 @@
 </div>
 
 <script>
-// Товары с размерами (true - есть в наличии, false - нет)
 const products = [
   { id: 1, title: 'Худи oversize чёрное', price: 3490, emoji: '🖤', category: 'Худи', sizes: { S: true, M: true, L: true, XL: false } },
   { id: 2, title: 'Худи серое меланж', price: 3290, emoji: '🩶', category: 'Худи', sizes: { S: false, M: true, L: true, XL: true } },
@@ -231,8 +235,8 @@ const products = [
 
 const categories = ['Все', ...new Set(products.map(p => p.category))];
 let activeCategory = 'Все';
-let cart = {}; // Ключ: `id_размер`, например `1_M`
-let selectedSizes = {}; // Выбранный размер для каждого товара (id: 'M')
+let cart = {}; 
+let selectedSizes = {}; 
 
 function renderFilters() {
   document.getElementById('filters').innerHTML = categories.map(c =>
@@ -249,7 +253,6 @@ function setCategory(c) {
 function renderGrid() {
   const list = products.filter(p => activeCategory === 'Все' || p.category === activeCategory);
   document.getElementById('grid').innerHTML = list.map(p => {
-    // Проверяем, есть ли хоть один размер в наличии
     const hasStock = Object.values(p.sizes).some(v => v === true);
     const sizesHtml = Object.entries(p.sizes).map(([size, available]) => {
       const isSelected = selectedSizes[p.id] === size;
