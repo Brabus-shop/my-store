@@ -64,22 +64,29 @@
   .empty { text-align: center; color: #6a6a78; padding: 50px 0; font-size: 15px; }
   .empty span { font-size: 40px; display: block; margin-bottom: 12px; }
 
-  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; z-index: 30; padding: 20px; }
+  /* Модалка формы */
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 30; padding: 20px; }
   .modal.open { display: flex; }
-  .modal-content { background: #17171c; border: 1px solid #26262e; border-radius: 16px; padding: 24px; width: 100%; max-width: 400px; }
-  .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+  .modal-content { background: #17171c; border: 1px solid #2a2a33; border-radius: 20px; padding: 28px; width: 100%; max-width: 420px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #7a7a8a; font-size: 24px; cursor: pointer; transition: .15s; }
+  .modal-close:hover { color: #fff; }
+  .modal-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .modal-subtitle { font-size: 13px; color: #7a7a8a; margin-bottom: 24px; line-height: 1.4; }
+  
   .form-group { margin-bottom: 16px; }
-  .form-group label { display: block; font-size: 13px; color: #9a9aa8; margin-bottom: 6px; }
-  .form-group input { width: 100%; background: #0f0f12; border: 1px solid #33333d; color: #e8e8ed; padding: 12px; border-radius: 8px; font-size: 15px; outline: none; }
-  .form-group input:focus { border-color: #b39ddb; }
+  .form-group label { display: block; font-size: 12px; color: #9a9aa8; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .input-wrapper { position: relative; display: flex; align-items: center; }
+  .input-wrapper svg { position: absolute; left: 12px; width: 18px; height: 18px; fill: #7a7a8a; }
+  .form-group input { width: 100%; background: #0f0f12; border: 1px solid #33333d; color: #e8e8ed; padding: 12px 12px 12px 40px; border-radius: 10px; font-size: 15px; outline: none; transition: .15s; }
+  .form-group input:focus { border-color: #b39ddb; background: #14141a; }
   
   .messenger-options { display: flex; gap: 8px; margin-top: 4px; }
-  .messenger-btn { flex: 1; background: #0f0f12; border: 1px solid #33333d; color: #b8b8c2; padding: 10px 0; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; text-align: center; transition: .15s; }
+  .messenger-btn { flex: 1; background: #0f0f12; border: 1px solid #33333d; color: #b8b8c2; padding: 12px 0; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; text-align: center; transition: .15s; }
   .messenger-btn:hover { border-color: #b39ddb; }
   .messenger-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; }
 
-  .modal-actions { display: flex; gap: 10px; margin-top: 24px; }
-  .modal-actions button { flex: 1; padding: 12px; border-radius: 8px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .modal-actions { display: flex; gap: 12px; margin-top: 28px; }
+  .modal-actions button { flex: 1; padding: 14px; border-radius: 10px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; transition: .15s; }
   .btn-cancel { background: #26262e; color: #e8e8ed; }
   .btn-cancel:hover { background: #33333d; }
   .btn-submit { background: #34c759; color: #0f0f12; }
@@ -116,34 +123,54 @@
 
 <div class="modal" id="modal">
   <div class="modal-content">
-    <div class="modal-title">Оформление заказа</div>
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-title">Оформление вашего заказа!</div>
+    <div class="modal-subtitle">Важно: заполните все данные правильно, в случае ошибки заказ не удастся оформить</div>
+    
     <div class="form-group">
       <label>Ваше имя</label>
-      <input type="text" id="orderName" placeholder="Иван Иванов">
+      <div class="input-wrapper">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <input type="text" id="orderName" placeholder="Иван Иванов">
+      </div>
     </div>
+    
     <div class="form-group">
       <label>Телефон</label>
-      <input type="tel" id="orderPhone" placeholder="+7 999 123-45-67">
+      <div class="input-wrapper">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        <input type="tel" id="orderPhone" placeholder="+7 999 123-45-67">
+      </div>
     </div>
+
     <div class="form-group">
-      <label>Предпочитаемый мессенджер для связи</label>
+      <label>Предпочитаемый мессенджер</label>
       <div class="messenger-options">
         <div class="messenger-btn active" id="btn-telegram" onclick="selectMessenger('Telegram')">Telegram</div>
         <div class="messenger-btn" id="btn-whatsapp" onclick="selectMessenger('WhatsApp')">WhatsApp</div>
         <div class="messenger-btn" id="btn-max" onclick="selectMessenger('MAX')">MAX</div>
       </div>
     </div>
+
     <div class="form-group">
-      <label>Ваш юзернейм (ник) в мессенджере</label>
-      <input type="text" id="orderUsername" placeholder="@username или номер телефона">
+      <label>Ваш юзернейм в мессенджере</label>
+      <div class="input-wrapper">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        <input type="text" id="orderUsername" placeholder="@username или номер">
+      </div>
     </div>
+
     <div class="form-group">
-      <label>Адрес ближайшего пункта Авито</label>
-      <input type="text" id="orderAddress" placeholder="ул. Ленина, д. 10">
+      <label>Пункт выдачи Авито</label>
+      <div class="input-wrapper">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <input type="text" id="orderAddress" placeholder="ул. Ленина, д. 10">
+      </div>
     </div>
+
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal()">Отмена</button>
-      <button class="btn-submit" onclick="submitOrder()">Подтвердить</button>
+      <button class="btn-submit" onclick="submitOrder()">Подтвердить заказ</button>
     </div>
   </div>
 </div>
@@ -217,16 +244,10 @@ function selectSize(productId, size) {
 function addToCart(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;
-  
   const size = selectedSizes[id];
-  if (!size) {
-    alert('Пожалуйста, выберите размер!');
-    return;
-  }
-
+  if (!size) { alert('Пожалуйста, выберите размер!'); return; }
   const cartKey = `${id}_${size}`;
   cart[cartKey] = (cart[cartKey] || 0) + 1;
-  
   updateCart();
   openCart();
 }
@@ -240,7 +261,6 @@ function changeQty(cartKey, delta) {
 function updateCart() {
   const items = Object.entries(cart);
   const count = items.reduce((s, [, q]) => s + q, 0);
-  
   let total = 0;
   items.forEach(([key, q]) => {
     const [id, size] = key.split('_');
@@ -319,9 +339,7 @@ async function submitOrder() {
   for (let key in cart) {
     const [id, size] = key.split('_');
     const p = products.find(x => x.id == id);
-    if (p) {
-      message += `• ${p.title} (Размер: ${size}) — ${cart[key]} шт.\n`;
-    }
+    if (p) message += `• ${p.title} (Размер: ${size}) — ${cart[key]} шт.\n`;
   }
   message += `\n💰 *Итого:* ${document.getElementById('cartTotal').textContent}\n`;
   message += `\n👤 *Имя:* ${name}\n`;
@@ -336,24 +354,19 @@ async function submitOrder() {
     await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ 
-        chat_id: chatId, 
-        text: message, 
-        parse_mode: 'Markdown' 
-      })
+      body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: 'Markdown' })
     });
-    alert('Заказ успешно оформлен! Я свяжусь с вами в ближайшее время.');
+    alert('Заказ успешно оформлен! Я свяжусь с вами.');
     cart = {};
     updateCart();
     closeModal();
-    
     document.getElementById('orderName').value = '';
     document.getElementById('orderPhone').value = '';
     document.getElementById('orderUsername').value = '';
     document.getElementById('orderAddress').value = '';
     selectMessenger('Telegram');
   } catch (e) {
-    alert('Ошибка при отправке. Проверьте интернет и попробуйте снова.');
+    alert('Ошибка при отправке. Проверьте интернет.');
   }
 }
 
