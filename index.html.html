@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLOTH — магазин одежды</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: #0f0f12;
+    color: #e8e8ed;
+    min-height: 100vh;
+  }
+  header {
+    background: #17171c;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #26262e;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .logo { font-weight: 800; font-size: 20px; letter-spacing: 2px; }
+  .logo span { color: #b39ddb; }
+  .cart-btn {
+    background: #26262e;
+    color: #fff;
+    border: 1px solid #33333d;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: .15s;
+  }
+  .cart-btn:hover { background: #2f2f3a; border-color: #b39ddb; }
+  .badge {
+    background: #b39ddb;
+    color: #0f0f12;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 1px 8px;
+    font-size: 13px;
+  }
+  .filters { display: flex; gap: 8px; padding: 20px 24px; flex-wrap: wrap; }
+  .filter {
+    background: #17171c;
+    color: #b8b8c2;
+    border: 1px solid #2a2a33;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .15s;
+  }
+  .filter:hover { border-color: #b39ddb; color: #e8e8ed; }
+  .filter.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+    padding: 0 24px 60px;
+  }
+  .card {
+    background: #17171c;
+    border: 1px solid #22222a;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: #3a3a46; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  .card-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    background: linear-gradient(135deg, #1c1c24, #24242e);
+  }
+  .card-body { padding: 16px; }
+  .card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #7a7a8a; margin-bottom: 6px; }
+  .card-title { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  .card-price { color: #b39ddb; font-weight: 700; font-size: 19px; margin-bottom: 14px; }
+  .add-btn {
+    width: 100%;
+    background: #b39ddb;
+    color: #0f0f12;
+    border: none;
+    padding: 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .15s;
+  }
+  .add-btn:hover { background: #c9b8e8; }
+  /* Корзина */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.6);
+    backdrop-filter: blur(2px);
+    display: none;
+    z-index: 20;
+  }
+  .overlay.open { display: block; }
+  .cart-panel {
+    position: fixed;
+    top: 0; right: -440px;
+    width: 420px; max-width: 100%;
+    height: 100%;
+    background: #14141a;
+    border-left: 1px solid #26262e;
+    z-index: 21;
+    transition: right .25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .cart-panel.open { right: 0; }
+  .cart-header {
+    padding: 20px;
+    border-bottom: 1px solid #26262e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .cart-close {
+    background: none; border: none;
+    color: #b8b8c2; font-size: 26px;
+    cursor: pointer; line-height: 1;
+  }
+  .cart-close:hover { color: #fff; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; }
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #22222a;
+  }
+  .cart-item-emoji { font-size: 28px; }
+  .cart-item-info { flex: 1; }
+  .cart-item-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .cart-item-price { font-size: 13px; color: #9a9aa8; }
+  .qty { display: flex; align-items: center; gap: 10px; }
+  .qty button {
+    width: 28px; height: 28px;
+    border: 1px solid #33333d;
+    background: #1c1c24;
+    color: #e8e8ed;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .qty button:hover { border-color: #b39ddb; }
+  .qty span { min-width: 18px; text-align: center; font-size: 14px; }
+  .cart-footer { padding: 20px; border-top: 1px solid #26262e; }
+  .cart-total {
+    display: flex; justify-content: space-between;
+    font-weight: 700; font-size: 19px; margin-bottom: 16px;
+  }
+  .cart-total span:last-child { color: #b39ddb; }
+  .checkout-btn {
+    width: 100%;
+    background: #34c759;
+    color: #0f0f12;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    transition: .15s;
+  }
+  .checkout-btn:hover { background: #4ade6e; }
+  .empty { text-align: center; color: #6a6a78; padding: 50px 0; font-size: 15px; }
+  .empty span { font-size: 40px; display: block; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CLOTH<span>.</span></div>
+  <button class="cart-btn" onclick="openCart()">
+    🛒 Корзина <span class="badge" id="cartCount">0</span>
+  </button>
+</header>
+
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <span>Корзина</span>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
+    <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+  </div>
+</div>
+
+<script>
+const products = [
+  { id: 1, title: 'Худи oversize чёрное', price: 3490, emoji: '🖤', category: 'Худи' },
+  { id: 2, title: 'Худи серое меланж', price: 3290, emoji: '🩶', category: 'Худи' },
+  { id: 3, title: 'Футболка базовая белая', price: 1490, emoji: '🤍', category: 'Футболки' },
+  { id: 4, title: 'Футболка oversize', price: 1790, emoji: '👕', category: 'Футболки' },
+  { id: 5, title: 'Джинсы прямые синие', price: 4590, emoji: '👖', category: 'Джинсы' },
+  { id: 6, title: 'Джинсы чёрные slim', price: 4890, emoji: '🖤', category: 'Джинсы' },
+  { id: 7, title: 'Куртка-бомбер', price: 6990, emoji: '🧥', category: 'Верхняя одежда' },
+  { id: 8, title: 'Пальто шерстяное', price: 11990, emoji: '🧥', category: 'Верхняя одежда' },
+  { id: 9, title: 'Кроссовки белые', price: 8990, emoji: '👟', category: 'Обувь' },
+  { id: 10, title: 'Ботинки кожаные', price: 7990, emoji: '🥾', category: 'Обувь' },
+  { id: 11, title: 'Кепка чёрная', price: 1290, emoji: '🧢', category: 'Аксессуары' },
+  { id: 12, title: 'Шарф вязаный', price: 1990, emoji: '🧣', category: 'Аксессуары' }
+];
+
+const categories = ['Все', ...new Set(products.map(p => p.category))];
+let activeCategory = 'Все';
+let cart = {};
+
+function renderFilters() {
+  document.getElementById('filters').innerHTML = categories.map(c =>
+    `<button class="filter ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>`
+  ).join('');
+}
+
+function setCategory(c) {
+  activeCategory = c;
+  renderFilters();
+  renderGrid();
+}
+
+function renderGrid() {
+  const list = products.filter(p => activeCategory === 'Все' || p.category === activeCategory);
+  document.getElementById('grid').innerHTML = list.map(p => `
+    <div class="card">
+      <div class="card-img">${p.emoji}</div>
+      <div class="card-body">
+        <div class="card-cat">${p.category}</div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-price">${p.price.toLocaleString('ru-RU')} ₽</div>
+        <button class="add-btn" onclick="addToCart(${p.id})">В корзину</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  updateCart();
+  openCart();
+}
+
+function changeQty(id, delta) {
+  cart[id] = (cart[id] || 0) + delta;
+  if (cart[id] <= 0) delete cart[id];
+  updateCart();
+}
+
+function updateCart() {
+  const items = Object.entries(cart);
+  const count = items.reduce((s, [, q]) => s + q, 0);
+  const total = items.reduce((s, [id, q]) => {
+    const p = products.find(x => x.id == id);
+    return s + p.price * q;
+  }, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = total.toLocaleString('ru-RU') + ' ₽';
+
+  const list = document.getElementById('cartItems');
+  if (items.length === 0) {
+    list.innerHTML = '<div class="empty"><span>🛒</span>Пока пусто<br>Добавь что-нибудь из каталога</div>';
+    return;
+  }
+  list.innerHTML = items.map(([id, q]) => {
+    const p = products.find(x => x.id == id);
+    return `
+      <div class="cart-item">
+        <div class="cart-item-emoji">${p.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-title">${p.title}</div>
+          <div class="cart-item-price">${p.price.toLocaleString('ru-RU')} ₽</div>
+        </div>
+        <div class="qty">
+          <button onclick="changeQty(${id}, -1)">−</button>
+          <span>${q}</span>
+          <button onclick="changeQty(${id}, 1)">+</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openCart() {
+  document.getElementById('cartPanel').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeCart() {
+  document.getElementById('cartPanel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function checkout() {
+  if (Object.keys(cart).length === 0) return;
+  const total = document.getElementById('cartTotal').textContent;
+  alert(`Заказ на ${total} оформлен!\n\n(заглушка — сюда потом вставим форму доставки и оплату)`);
+  cart = {};
+  updateCart();
+  closeCart();
+}
+
+renderFilters();
+renderGrid();
+updateCart();
+</script>
+</body>
+</html>
