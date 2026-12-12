@@ -41,7 +41,7 @@
 
   /* Титульный экран */
   #hero-screen { justify-content: center; align-items: center; text-align: center; padding: 80px 24px; position: relative; z-index: 1; }
-  .hero-content { position: relative; max-width: 800px; margin: 0 auto; animation: fadeUp 1s ease-out; }
+  .hero-content { position: relative; max-width: 800px; margin: 0 auto; animation: fadeUp 1s ease-out; z-index: 2; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
   
   .hero-tag { display: inline-block; background: rgba(179, 157, 219, 0.1); color: #b39ddb; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; border: 1px solid rgba(179, 157, 219, 0.3); }
@@ -50,21 +50,55 @@
   .hero-subtitle { font-size: 18px; color: #9a9aa8; margin-bottom: 20px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.5; }
   .hero-gratitude { font-size: 14px; color: #b39ddb; margin-bottom: 40px; font-style: italic; }
   
-  .hero-btn { background: #b39ddb; color: #0f0f12; border: none; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: .2s; text-transform: uppercase; letter-spacing: 1px; }
+  .hero-btn { background: #b39ddb; color: #0f0f12; border: none; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: .2s; text-transform: uppercase; letter-spacing: 1px; position: relative; }
   .hero-btn:hover { background: #c9b8e8; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(179, 157, 219, 0.3); }
 
-  /* Анимированные Дед Мороз и Елочка */
-  .decorations { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .tree { position: absolute; bottom: 0; left: 5%; font-size: 120px; opacity: 0.9; animation: treeSway 3s ease-in-out infinite alternate; filter: drop-shadow(0 0 20px rgba(0,255,100,0.2)); }
-  .santa { position: absolute; bottom: 0; right: 5%; font-size: 100px; opacity: 0.9; animation: santaJump 2s ease-in-out infinite alternate; filter: drop-shadow(0 0 20px rgba(255,0,0,0.2)); }
-  @keyframes treeSway { 0% { transform: rotate(-3deg) scale(1); } 100% { transform: rotate(3deg) scale(1.05); } }
-  @keyframes santaJump { 0% { transform: translateY(0) rotate(-2deg); } 100% { transform: translateY(-20px) rotate(2deg); } }
+  /* Снег на кнопке */
+  .hero-btn::after, .add-btn::after, .checkout-btn::after, .cart-btn::after {
+    content: '❄ ❄ ❄';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    color: #fff;
+    opacity: 0.9;
+    text-shadow: 0 0 8px rgba(255,255,255,0.8);
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: 2px;
+  }
+
+  /* Огромные Дед Мороз и Елочка */
+  .decorations { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .tree { 
+    position: absolute; 
+    bottom: 0; 
+    left: 2%; 
+    font-size: 300px; /* Огромная елка */
+    line-height: 0.8;
+    opacity: 0.9; 
+    animation: treeSway 4s ease-in-out infinite alternate; 
+    filter: drop-shadow(0 0 30px rgba(0,255,100,0.3));
+  }
+  .santa { 
+    position: absolute; 
+    bottom: 0; 
+    right: 2%; 
+    font-size: 250px; /* Огромный Дед Мороз */
+    line-height: 0.8;
+    opacity: 0.9; 
+    animation: santaJump 3s ease-in-out infinite alternate; 
+    filter: drop-shadow(0 0 30px rgba(255,0,0,0.3));
+  }
+  @keyframes treeSway { 0% { transform: rotate(-2deg) scale(1); } 100% { transform: rotate(2deg) scale(1.02); } }
+  @keyframes santaJump { 0% { transform: translateY(0) rotate(-1deg); } 100% { transform: translateY(-15px) rotate(1deg); } }
 
   /* Каталог */
   #catalog-screen { padding: 100px 0 80px; position: relative; z-index: 1; }
   .catalog-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 40px 30px; }
   .catalog-title { font-size: 32px; font-weight: 800; display: flex; align-items: center; gap: 16px; }
-  .back-btn { background: transparent; color: #b39ddb; border: 1px solid #b39ddb; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; transition: .15s; display: flex; align-items: center; gap: 6px; }
+  .back-btn { background: transparent; color: #b39ddb; border: 1px solid #b39ddb; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; transition: .15s; display: flex; align-items: center; gap: 6px; position: relative; }
   .back-btn:hover { background: rgba(179, 157, 219, 0.1); }
   
   .filters { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -94,42 +128,24 @@
   }
 
   .card:hover { border-color: #b39ddb; box-shadow: 0 20px 40px rgba(0,0,0,.8), 0 0 20px rgba(179, 157, 219, 0.15); transform: translateY(-5px); }
+
+  .card-img { height: 240px; display: flex; align-items: center; justify-content: center; font-size: 80px; background: linear-gradient(135deg, #1c1c24, #24242e); position: relative; }
   
-  /* Снег на карточках */
-  .card::after {
-    content: '❄';
-    position: absolute;
-    top: -20px;
-    right: 20px;
-    font-size: 45px;
-    color: #fff;
-    opacity: 0.9;
-    text-shadow: 0 0 15px rgba(255,255,255,0.6);
-    transform: rotate(15deg);
-    pointer-events: none;
-    animation: snowFloat 4s ease-in-out infinite alternate;
-  }
+  /* Снег на карточках (верхний край) */
   .card::before {
-    content: '❄';
+    content: '';
     position: absolute;
     top: -5px;
-    left: 15px;
-    font-size: 22px;
-    color: #fff;
-    opacity: 0.6;
-    text-shadow: 0 0 10px rgba(255,255,255,0.4);
-    transform: rotate(-10deg);
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.2) 60%, transparent 100%);
     pointer-events: none;
-    animation: snowFloat 3s ease-in-out infinite alternate-reverse;
+    z-index: 2;
+    border-radius: 20px 20px 0 0;
   }
 
-  @keyframes snowFloat {
-    0% { transform: translateY(0) rotate(15deg); opacity: 0.7; }
-    100% { transform: translateY(-5px) rotate(25deg); opacity: 1; }
-  }
-
-  .card-img { height: 240px; display: flex; align-items: center; justify-content: center; font-size: 80px; background: linear-gradient(135deg, #1c1c24, #24242e); }
-  .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 1; }
   .card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #b39ddb; margin-bottom: 8px; font-weight: 600; }
   .card-title { font-weight: 600; margin-bottom: 12px; font-size: 16px; line-height: 1.4; }
   .card-price { color: #fff; font-weight: 800; font-size: 22px; margin-bottom: 16px; }
@@ -140,7 +156,7 @@
   .size-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; }
   .size-btn.disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
 
-  .add-btn { width: 100%; background: #b39ddb; color: #0f0f12; border: none; padding: 14px; border-radius: 12px; cursor: pointer; font-size: 15px; font-weight: 800; transition: .2s; margin-top: auto; }
+  .add-btn { width: 100%; background: #b39ddb; color: #0f0f12; border: none; padding: 14px; border-radius: 12px; cursor: pointer; font-size: 15px; font-weight: 800; transition: .2s; margin-top: auto; position: relative; }
   .add-btn:hover:not(:disabled) { background: #c9b8e8; box-shadow: 0 0 20px rgba(179, 157, 219, 0.4); }
   .add-btn:disabled { background: #26262e; color: #5a5a68; cursor: not-allowed; }
 
@@ -163,10 +179,10 @@
   .qty button { width: 28px; height: 28px; border: 1px solid #33333d; background: #1c1c24; color: #e8e8ed; border-radius: 8px; cursor: pointer; font-size: 16px; line-height: 1; }
   .qty button:hover { border-color: #b39ddb; }
   .qty span { min-width: 18px; text-align: center; font-size: 14px; }
-  .cart-footer { padding: 20px; border-top: 1px solid rgba(179, 157, 219, 0.2); }
+  .cart-footer { padding: 20px; border-top: 1px solid rgba(179, 157, 219, 0.2); position: relative; }
   .cart-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 19px; margin-bottom: 16px; }
   .cart-total span:last-child { color: #b39ddb; }
-  .checkout-btn { width: 100%; background: #34c759; color: #0f0f12; border: none; padding: 15px; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 700; transition: .15s; }
+  .checkout-btn { width: 100%; background: #34c759; color: #0f0f12; border: none; padding: 15px; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 700; transition: .15s; position: relative; }
   .checkout-btn:hover { background: #4ade6e; box-shadow: 0 0 15px rgba(52, 199, 89, 0.4); }
   .empty { text-align: center; color: #6a6a78; padding: 50px 0; font-size: 15px; }
   .empty span { font-size: 40px; display: block; margin-bottom: 12px; }
@@ -203,11 +219,13 @@
     .grid { padding: 0 20px; grid-template-columns: 1fr 1fr; gap: 16px; }
     .card-img { height: 160px; font-size: 50px; }
     #catalog-screen { padding-top: 90px; }
-    .tree { font-size: 70px; left: 2%; }
-    .santa { font-size: 60px; right: 2%; }
+    .tree { font-size: 150px; left: 0; }
+    .santa { font-size: 120px; right: 0; }
   }
   @media (max-width: 480px) {
     .grid { grid-template-columns: 1fr; }
+    .tree { font-size: 100px; }
+    .santa { font-size: 80px; }
   }
 </style>
 </head>
@@ -220,7 +238,7 @@
     <div class="logo">BRATUS WEAR<span>.</span></div>
     <div class="slogan">Зимняя коллекция</div>
   </div>
-  <button class="cart-btn" onclick="openCart()">
+  <button class="cart-btn" onclick="openCart()" style="position: relative;">
     🛒 Корзина <span class="badge" id="cartCount">0</span>
   </button>
 </header>
@@ -383,7 +401,6 @@ function renderGrid() {
   document.getElementById('grid').innerHTML = list.map((p, index) => {
     const hasStock = Object.values(p.sizes).some(v => v === true);
     
-    // Если размер уже выбран, помечаем его активным
     const sizesHtml = Object.entries(p.sizes).map(([size, available]) => {
       const isSelected = selectedSizes[p.id] === size;
       return `<button class="size-btn ${available ? '' : 'disabled'} ${isSelected ? 'active' : ''}" 
@@ -407,16 +424,11 @@ function renderGrid() {
   }).join('');
 }
 
-// Новая функция выбора размера (без перерисовки всего каталога)
 function selectSize(event, productId, size) {
   selectedSizes[productId] = size;
-  
-  // Находим контейнер с размерами именно этого товара
   const container = document.getElementById(`sizes-${productId}`);
   if (container) {
-    // Убираем класс active у всех кнопок в этом контейнере
     container.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
-    // Добавляем класс active на нажатую кнопку
     event.target.classList.add('active');
   }
 }
@@ -533,7 +545,7 @@ async function submitOrder() {
   try {
     await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: 'Markdown' })
     });
     alert('Заказ успешно оформлен! Я свяжусь с вами.');
