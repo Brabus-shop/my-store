@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BRATUS WEAR — Зимняя коллекция</title>
+<title>BRABUS shop — Зимняя коллекция</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: #07070a; color: #e8e8ed; min-height: 100vh; overflow-x: hidden; }
@@ -27,12 +27,15 @@
 
   /* Шапка */
   header { background: rgba(10, 10, 15, 0.6); backdrop-filter: blur(15px); padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(179, 157, 219, 0.1); position: fixed; top: 0; width: 100%; z-index: 50; }
-  .logo-wrapper { display: flex; flex-direction: column; cursor: pointer; }
+  .logo-wrapper { display: flex; flex-direction: column; cursor: pointer; transition: transform 0.2s; }
+  .logo-wrapper:hover { transform: scale(1.05); }
   .logo { font-weight: 800; font-size: 22px; letter-spacing: 2px; line-height: 1.2; text-shadow: 0 0 10px rgba(179, 157, 219, 0.5); }
-  .logo span { color: #b39ddb; }
   .slogan { font-size: 11px; color: #9a9aa8; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
-  .cart-btn { background: #1a1a22; color: #fff; border: 1px solid #33333d; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: .15s; }
-  .cart-btn:hover { background: #2f2f3a; border-color: #b39ddb; box-shadow: 0 0 15px rgba(179, 157, 219, 0.3); }
+  
+  /* Корзина */
+  .cart-btn { background: #1a1a22; color: #fff; border: 1px solid #33333d; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: all 0.2s; opacity: 1; visibility: visible; }
+  .cart-btn:hover { background: #2f2f3a; border-color: #b39ddb; box-shadow: 0 0 15px rgba(179, 157, 219, 0.4); transform: scale(1.05); }
+  .cart-btn.hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(0.9); }
   .badge { background: #b39ddb; color: #0f0f12; font-weight: 700; border-radius: 20px; padding: 1px 8px; font-size: 13px; }
 
   /* Экраны */
@@ -44,59 +47,62 @@
   .hero-content { position: relative; max-width: 800px; margin: 0 auto; animation: fadeUp 1s ease-out; z-index: 2; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
   
-  .hero-tag { display: inline-block; background: rgba(179, 157, 219, 0.1); color: #b39ddb; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; border: 1px solid rgba(179, 157, 219, 0.3); }
+  .hero-tag { display: inline-block; background: rgba(179, 157, 219, 0.1); color: #b39ddb; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; border: 1px solid rgba(179, 157, 219, 0.3); transition: all 0.2s; }
+  .hero-tag:hover { transform: scale(1.05); background: rgba(179, 157, 219, 0.2); }
   .hero-title { font-size: 64px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
   .hero-title span { background: linear-gradient(135deg, #b39ddb 0%, #fff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero-subtitle { font-size: 18px; color: #9a9aa8; margin-bottom: 20px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .hero-subtitle { font-size: 18px; color: #9a9aa8; margin-bottom: 20px; max-width: 550px; margin-left: auto; margin-right: auto; line-height: 1.5; }
   .hero-gratitude { font-size: 14px; color: #b39ddb; margin-bottom: 40px; font-style: italic; }
-  
-  .hero-btn { background: #b39ddb; color: #0f0f12; border: none; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: .2s; text-transform: uppercase; letter-spacing: 1px; }
-  .hero-btn:hover { background: #c9b8e8; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(179, 157, 219, 0.3); }
 
-  /* --- ВТОРОЙ ЭКРАН (Навигация) --- */
-  #catalog-screen { padding: 100px 40px 60px; position: relative; z-index: 1; }
-  .nav-buttons { display: flex; gap: 20px; margin-bottom: 40px; animation: fadeUp 0.8s ease-out; }
+  /* Навигационные кнопки на главном экране */
+  .nav-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 20px; animation: fadeUp 1.2s ease-out; }
   .nav-btn { 
-    flex: 1; 
     background: rgba(23, 23, 28, 0.7); 
     border: 1px solid #2a2a33; 
-    padding: 20px; 
+    padding: 16px 30px; 
     border-radius: 16px; 
     cursor: pointer; 
     color: #e8e8ed; 
-    font-size: 18px; 
-    font-weight: 700; 
-    text-align: center; 
-    transition: .2s;
+    font-size: 16px; 
+    font-weight: 600; 
+    transition: all 0.25s ease;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
+    gap: 12px;
+    text-decoration: none;
   }
-  .nav-btn:hover { border-color: #b39ddb; background: rgba(179, 157, 219, 0.05); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
-  .nav-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; box-shadow: 0 0 20px rgba(179, 157, 219, 0.3); }
-  .nav-btn svg { width: 28px; height: 28px; fill: currentColor; }
+  .nav-btn:hover { border-color: #b39ddb; background: rgba(179, 157, 219, 0.1); transform: scale(1.05) translateY(-2px); box-shadow: 0 10px 25px rgba(179, 157, 219, 0.2); }
+  .nav-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+  /* --- ВТОРОЙ ЭКРАН (Навигация) --- */
+  #catalog-screen { padding: 100px 40px 60px; position: relative; z-index: 1; }
 
   /* Контентные блоки */
   .content-section { display: none; animation: fadeUp 0.5s ease-out; }
   .content-section.active { display: block; }
 
   /* Блок "О нас" */
-  .about-content { background: rgba(20, 20, 26, 0.6); border: 1px solid #26262e; border-radius: 20px; padding: 40px; max-width: 800px; margin: 0 auto; line-height: 1.8; }
+  .about-content { background: rgba(20, 20, 26, 0.6); border: 1px solid #26262e; border-radius: 20px; padding: 40px; max-width: 800px; margin: 0 auto; line-height: 1.8; transition: all 0.25s; }
+  .about-content:hover { border-color: #b39ddb; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: scale(1.01); }
   .about-title { font-size: 28px; font-weight: 800; margin-bottom: 20px; color: #b39ddb; }
   .about-text { font-size: 16px; color: #b8b8c2; margin-bottom: 15px; }
   .about-text:last-child { margin-bottom: 0; }
 
   /* Блок "Контакты" */
-  .contacts-content { background: rgba(20, 20, 26, 0.6); border: 1px solid #26262e; border-radius: 20px; padding: 40px; max-width: 800px; margin: 0 auto; text-align: center; }
+  .contacts-content { background: rgba(20, 20, 26, 0.6); border: 1px solid #26262e; border-radius: 20px; padding: 40px; max-width: 800px; margin: 0 auto; text-align: center; transition: all 0.25s; }
+  .contacts-content:hover { border-color: #b39ddb; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: scale(1.01); }
   .contacts-title { font-size: 28px; font-weight: 800; margin-bottom: 20px; color: #b39ddb; }
   .contacts-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
-  .contact-link { display: flex; align-items: center; gap: 10px; background: #1a1a22; padding: 15px 25px; border-radius: 12px; text-decoration: none; color: #e8e8ed; font-weight: 600; border: 1px solid #33333d; transition: .2s; }
-  .contact-link:hover { border-color: #b39ddb; background: #2f2f3a; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+  .contact-link { display: flex; align-items: center; gap: 10px; background: #1a1a22; padding: 15px 25px; border-radius: 12px; text-decoration: none; color: #e8e8ed; font-weight: 600; border: 1px solid #33333d; transition: all 0.25s; }
+  .contact-link:hover { border-color: #b39ddb; background: #2f2f3a; transform: scale(1.05) translateY(-2px); box-shadow: 0 5px 15px rgba(179, 157, 219, 0.2); }
   .contact-link svg { width: 24px; height: 24px; }
 
   /* Сетка товаров */
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+  .filter { background: rgba(23, 23, 28, 0.7); color: #b8b8c2; border: 1px solid #2a2a33; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+  .filter:hover { border-color: #b39ddb; color: #e8e8ed; transform: scale(1.05); }
+  .filter.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; box-shadow: 0 0 15px rgba(179, 157, 219, 0.4); transform: scale(1.05); }
+
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
   
   .card { 
@@ -110,10 +116,10 @@
     opacity: 0;
     transform: translateY(20px);
     animation: cardFadeIn 0.6s ease forwards;
-    transition: border-color .3s, box-shadow .3s, transform .3s;
+    transition: all 0.3s ease;
   }
   @keyframes cardFadeIn { to { opacity: 1; transform: translateY(0); } }
-  .card:hover { border-color: #b39ddb; box-shadow: 0 20px 40px rgba(0,0,0,.8), 0 0 20px rgba(179, 157, 219, 0.15); transform: translateY(-5px); }
+  .card:hover { border-color: #b39ddb; box-shadow: 0 20px 40px rgba(0,0,0,.8), 0 0 20px rgba(179, 157, 219, 0.2); transform: translateY(-5px) scale(1.02); }
 
   .card-img { height: 240px; display: flex; align-items: center; justify-content: center; font-size: 80px; background: linear-gradient(135deg, #1c1c24, #24242e); border-radius: 20px 20px 0 0; overflow: hidden; }
   .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 1; }
@@ -122,13 +128,13 @@
   .card-price { color: #fff; font-weight: 800; font-size: 22px; margin-bottom: 16px; }
   
   .sizes { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .size-btn { background: rgba(15, 15, 18, 0.6); color: #e8e8ed; border: 1px solid #33333d; padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; transition: .15s; }
-  .size-btn:hover:not(.disabled) { border-color: #b39ddb; }
-  .size-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; }
+  .size-btn { background: rgba(15, 15, 18, 0.6); color: #e8e8ed; border: 1px solid #33333d; padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; transition: all 0.2s; }
+  .size-btn:hover:not(.disabled) { border-color: #b39ddb; transform: scale(1.1); }
+  .size-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; transform: scale(1.1); }
   .size-btn.disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
 
-  .add-btn { width: 100%; background: #b39ddb; color: #0f0f12; border: none; padding: 14px; border-radius: 12px; cursor: pointer; font-size: 15px; font-weight: 800; transition: .2s; margin-top: auto; }
-  .add-btn:hover:not(:disabled) { background: #c9b8e8; box-shadow: 0 0 20px rgba(179, 157, 219, 0.4); }
+  .add-btn { width: 100%; background: #b39ddb; color: #0f0f12; border: none; padding: 14px; border-radius: 12px; cursor: pointer; font-size: 15px; font-weight: 800; transition: all 0.25s; margin-top: auto; }
+  .add-btn:hover:not(:disabled) { background: #c9b8e8; box-shadow: 0 0 20px rgba(179, 157, 219, 0.5); transform: scale(1.03); }
   .add-btn:disabled { background: #26262e; color: #5a5a68; cursor: not-allowed; }
 
   /* Корзина и Модалка */
@@ -137,8 +143,8 @@
   .cart-panel { position: fixed; top: 0; right: -440px; width: 420px; max-width: 100%; height: 100%; background: rgba(20, 20, 26, 0.95); backdrop-filter: blur(15px); border-left: 1px solid rgba(179, 157, 219, 0.2); z-index: 100; transition: right .25s ease; display: flex; flex-direction: column; }
   .cart-panel.open { right: 0; }
   .cart-header { padding: 20px; border-bottom: 1px solid rgba(179, 157, 219, 0.2); display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 700; }
-  .cart-close { background: none; border: none; color: #b8b8c2; font-size: 26px; cursor: pointer; line-height: 1; }
-  .cart-close:hover { color: #fff; }
+  .cart-close { background: none; border: none; color: #b8b8c2; font-size: 26px; cursor: pointer; line-height: 1; transition: transform 0.2s; }
+  .cart-close:hover { color: #fff; transform: rotate(90deg) scale(1.1); }
   .cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; }
   .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #22222a; }
   .cart-item-emoji { font-size: 28px; }
@@ -147,22 +153,23 @@
   .cart-item-price { font-size: 13px; color: #9a9aa8; }
   .cart-item-size { font-size: 12px; color: #b39ddb; margin-top: 2px; }
   .qty { display: flex; align-items: center; gap: 10px; }
-  .qty button { width: 28px; height: 28px; border: 1px solid #33333d; background: #1c1c24; color: #e8e8ed; border-radius: 8px; cursor: pointer; font-size: 16px; line-height: 1; }
-  .qty button:hover { border-color: #b39ddb; }
+  .qty button { width: 28px; height: 28px; border: 1px solid #33333d; background: #1c1c24; color: #e8e8ed; border-radius: 8px; cursor: pointer; font-size: 16px; line-height: 1; transition: all 0.2s; }
+  .qty button:hover { border-color: #b39ddb; transform: scale(1.1); background: #2f2f3a; }
   .qty span { min-width: 18px; text-align: center; font-size: 14px; }
   .cart-footer { padding: 20px; border-top: 1px solid rgba(179, 157, 219, 0.2); position: relative; }
   .cart-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 19px; margin-bottom: 16px; }
   .cart-total span:last-child { color: #b39ddb; }
-  .checkout-btn { width: 100%; background: #34c759; color: #0f0f12; border: none; padding: 15px; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 700; transition: .15s; position: relative; }
-  .checkout-btn:hover { background: #4ade6e; box-shadow: 0 0 15px rgba(52, 199, 89, 0.4); }
+  .checkout-btn { width: 100%; background: #34c759; color: #0f0f12; border: none; padding: 15px; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 700; transition: all 0.2s; position: relative; }
+  .checkout-btn:hover { background: #4ade6e; box-shadow: 0 0 15px rgba(52, 199, 89, 0.5); transform: scale(1.02); }
   .empty { text-align: center; color: #6a6a78; padding: 50px 0; font-size: 15px; }
   .empty span { font-size: 40px; display: block; margin-bottom: 12px; }
 
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
   .modal.open { display: flex; }
-  .modal-content { background: rgba(23, 23, 28, 0.85); backdrop-filter: blur(15px); border: 1px solid rgba(179, 157, 219, 0.3); border-radius: 20px; padding: 28px; width: 100%; max-width: 420px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.8), inset 0 0 20px rgba(179, 157, 219, 0.1); }
+  .modal-content { background: rgba(23, 23, 28, 0.85); backdrop-filter: blur(15px); border: 1px solid rgba(179, 157, 219, 0.3); border-radius: 20px; padding: 28px; width: 100%; max-width: 420px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.8), inset 0 0 20px rgba(179, 157, 219, 0.1); animation: modalFade 0.3s ease-out; }
+  @keyframes modalFade { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
   .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #7a7a8a; font-size: 24px; cursor: pointer; transition: .15s; }
-  .modal-close:hover { color: #fff; transform: rotate(90deg); }
+  .modal-close:hover { color: #fff; transform: rotate(90deg) scale(1.1); }
   .modal-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
   .modal-subtitle { font-size: 13px; color: #9a9aa8; margin-bottom: 24px; line-height: 1.4; }
   .form-group { margin-bottom: 16px; }
@@ -173,20 +180,21 @@
   .form-group input:focus { border-color: #b39ddb; background: rgba(15, 15, 18, 0.9); box-shadow: 0 0 10px rgba(179, 157, 219, 0.2); }
   .form-group input:focus + svg { fill: #b39ddb; }
   .messenger-options { display: flex; gap: 8px; margin-top: 4px; }
-  .messenger-btn { flex: 1; background: rgba(15, 15, 18, 0.6); border: 1px solid #33333d; color: #b8b8c2; padding: 12px 0; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; text-align: center; transition: .15s; }
-  .messenger-btn:hover { border-color: #b39ddb; }
-  .messenger-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; box-shadow: 0 0 10px rgba(179, 157, 219, 0.4); }
+  .messenger-btn { flex: 1; background: rgba(15, 15, 18, 0.6); border: 1px solid #33333d; color: #b8b8c2; padding: 12px 0; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; text-align: center; transition: all 0.2s; }
+  .messenger-btn:hover { border-color: #b39ddb; transform: scale(1.03); }
+  .messenger-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; box-shadow: 0 0 10px rgba(179, 157, 219, 0.4); transform: scale(1.03); }
   .modal-actions { display: flex; gap: 12px; margin-top: 28px; }
-  .modal-actions button { flex: 1; padding: 14px; border-radius: 10px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; transition: .15s; }
+  .modal-actions button { flex: 1; padding: 14px; border-radius: 10px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
   .btn-cancel { background: #26262e; color: #e8e8ed; }
-  .btn-cancel:hover { background: #33333d; }
+  .btn-cancel:hover { background: #33333d; transform: scale(1.03); }
   .btn-submit { background: #34c759; color: #0f0f12; }
-  .btn-submit:hover { background: #4ade6e; box-shadow: 0 0 15px rgba(52, 199, 89, 0.4); }
+  .btn-submit:hover { background: #4ade6e; box-shadow: 0 0 15px rgba(52, 199, 89, 0.5); transform: scale(1.03); }
 
   @media (max-width: 768px) {
     .hero-title { font-size: 42px; }
     header { padding: 16px 20px; }
-    .nav-buttons { flex-direction: column; gap: 10px; }
+    .nav-buttons { flex-direction: column; gap: 10px; width: 100%; max-width: 300px; margin: 20px auto 0; }
+    .nav-btn { width: 100%; justify-content: center; }
     .grid { grid-template-columns: 1fr 1fr; gap: 16px; }
     .card-img { height: 160px; font-size: 50px; }
     #catalog-screen { padding: 90px 20px 40px; }
@@ -202,50 +210,52 @@
 
 <header>
   <div class="logo-wrapper" onclick="showScreen('hero')">
-    <div class="logo">BRATUS WEAR<span>.</span></div>
+    <div class="logo">BRABUS shop</div>
     <div class="slogan">Зимняя коллекция</div>
   </div>
-  <button class="cart-btn" onclick="openCart()">
+  <button class="cart-btn hidden" id="headerCartBtn" onclick="openCart()">
     🛒 Корзина <span class="badge" id="cartCount">0</span>
   </button>
 </header>
 
+<!-- ГЛАВНЫЙ ЭКРАН -->
 <section id="hero-screen" class="screen active">
   <div class="hero-content">
     <div class="hero-tag">Новая коллекция 2026</div>
     <h1 class="hero-title">Одежда с <span>характером</span></h1>
-    <p class="hero-subtitle">Согревайся стильно этой зимой. Премиальное качество, оверсайз посадка и минималистичный дизайн для твоего гардероба.</p>
+    <p class="hero-subtitle">Одевайся стильно этой зимой. Премиальное качество, хорошая посадка и минималистичный дизайн для твоего гардероба.</p>
     <p class="hero-gratitude">Мы очень признательны, что вы выбрали именно наш бренд одежды</p>
-    <button class="hero-btn" onclick="showScreen('catalog')">Перейти в магазин</button>
+    
+    <!-- Кнопки навигации на главном экране -->
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="goToTab('products')">
+        <svg viewBox="0 0 24 24"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z"/></svg>
+        Перейти к товарам
+      </button>
+      <button class="nav-btn" onclick="goToTab('about')">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        Что вам интересно знать о нас
+      </button>
+      <button class="nav-btn" onclick="goToTab('contacts')">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Контактные данные
+      </button>
+    </div>
   </div>
 </section>
 
+<!-- ВТОРОЙ ЭКРАН (Каталог и инфо) -->
 <section id="catalog-screen" class="screen">
-  <div class="nav-buttons">
-    <button class="nav-btn active" onclick="switchTab('products', this)">
-      <svg viewBox="0 0 24 24"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/></svg>
-      Перейти к товарам
-    </button>
-    <button class="nav-btn" onclick="switchTab('about', this)">
-      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-      Что вам интересно знать о нас
-    </button>
-    <button class="nav-btn" onclick="switchTab('contacts', this)">
-      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-      Контактные данные
-    </button>
-  </div>
-
   <!-- Блок товаров -->
   <div id="tab-products" class="content-section active">
-    <div class="filters" id="filters" style="margin-bottom: 30px; justify-content: center;"></div>
+    <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
   </div>
 
   <!-- Блок О нас -->
   <div id="tab-about" class="content-section">
     <div class="about-content">
-      <div class="about-title">BRATUS WEAR — это больше, чем просто одежда</div>
+      <div class="about-title">BRABUS shop — это больше, чем просто одежда</div>
       <p class="about-text">Мы создаем вещи для тех, кто ценит комфорт, качество и уникальный стиль. Наш бренд зародился из идеи, что одежда должна не просто носиться, а подчеркивать индивидуальность.</p>
       <p class="about-text">Мы используем только премиальные ткани и современные технологии пошива, чтобы каждая вещь служила вам долгие годы. Оверсайз посадка, минималистичный дизайн и внимание к деталям — это наш почерк.</p>
       <p class="about-text">Спасибо, что выбираете нас. Мы делаем все, чтобы вы чувствовали себя уверенно и стильно каждый день.</p>
@@ -258,18 +268,17 @@
       <div class="contacts-title">Свяжитесь с нами</div>
       <p class="about-text" style="text-align: center; margin-bottom: 30px;">У вас есть вопросы по заказу, размерам или доставке? Мы всегда на связи!</p>
       <div class="contacts-grid">
-        <a href="https://t.me/твой_телеграм" target="_blank" class="contact-link">
+        <a href="https://t.me/Pavel_Brabus" target="_blank" class="contact-link">
           <svg viewBox="0 0 24 24" fill="#b39ddb"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-          Telegram
+          Telegram: @Pavel_Brabus
         </a>
-        <a href="https://wa.me/твой_номер" target="_blank" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.47.8 3.12 1.22 4.79 1.22 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
-          WhatsApp
+        <a href="tel:+79291106533" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="#25D366"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          +7 (929) 110-65-33
         </a>
       </div>
     </div>
   </div>
-
 </section>
 
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
@@ -340,24 +349,30 @@
 </div>
 
 <script>
-// Смена экранов
+// Управление экранами и вкладками
 function showScreen(screenId) {
   document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
   setTimeout(() => {
     document.getElementById(screenId + '-screen').classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    // Показываем корзину только в каталоге
+    const cartBtn = document.getElementById('headerCartBtn');
+    if (screenId === 'catalog') {
+      cartBtn.classList.remove('hidden');
+    } else {
+      cartBtn.classList.add('hidden');
+    }
   }, 50);
 }
 
-// Переключение вкладок (Товары / О нас / Контакты)
-function switchTab(tabId, btn) {
-  // Убираем активный класс у всех кнопок и блоков
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-  
-  // Добавляем активный класс нажат
-  btn.classList.add('active');
-  document.getElementById('tab-' + tabId).classList.add('active');
+// Переход на второй экран и открытие нужной вкладки
+function goToTab(tabId) {
+  showScreen('catalog');
+  setTimeout(() => {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+  }, 400);
 }
 
 // Снег
