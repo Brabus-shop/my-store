@@ -20,21 +20,11 @@
 
   /* Снег */
   #snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
-  .snowflake {
-    position: absolute;
-    top: -10px;
-    color: #fff;
-    opacity: 0.8;
-    user-select: none;
-    pointer-events: none;
-    animation: fall linear infinite;
-  }
-  @keyframes fall {
-    0% { transform: translateY(-10px) rotate(0deg); }
-    100% { transform: translateY(105vh) rotate(360deg); }
-  }
+  .snowflake { position: absolute; top: -10px; color: #fff; opacity: 0.8; user-select: none; pointer-events: none; animation: fall linear infinite; }
+  @keyframes fall { 0% { transform: translateY(-10px) rotate(0deg); } 100% { transform: translateY(105vh) rotate(360deg); } }
 
-  header { background: rgba(23, 23, 28, 0.8); backdrop-filter: blur(10px); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(179, 157, 219, 0.2); position: sticky; top: 0; z-index: 10; }
+  /* Шапка */
+  header { background: rgba(23, 23, 28, 0.7); backdrop-filter: blur(15px); padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(179, 157, 219, 0.1); position: sticky; top: 0; z-index: 10; }
   .logo-wrapper { display: flex; flex-direction: column; }
   .logo { font-weight: 800; font-size: 22px; letter-spacing: 2px; line-height: 1.2; text-shadow: 0 0 10px rgba(179, 157, 219, 0.5); }
   .logo span { color: #b39ddb; }
@@ -42,35 +32,51 @@
   .cart-btn { background: #26262e; color: #fff; border: 1px solid #33333d; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: .15s; }
   .cart-btn:hover { background: #2f2f3a; border-color: #b39ddb; box-shadow: 0 0 15px rgba(179, 157, 219, 0.3); }
   .badge { background: #b39ddb; color: #0f0f12; font-weight: 700; border-radius: 20px; padding: 1px 8px; font-size: 13px; }
+
+  /* Новый Hero Section (Баннер) */
+  .hero { position: relative; padding: 100px 24px 80px; text-align: center; z-index: 1; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(179,157,219,0.15) 0%, transparent 70%); pointer-events: none; }
+  .hero-content { position: relative; max-width: 800px; margin: 0 auto; animation: fadeUp 1s ease-out; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
   
-  .filters { display: flex; gap: 8px; padding: 20px 24px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .hero-tag { display: inline-block; background: rgba(179, 157, 219, 0.1); color: #b39ddb; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; border: 1px solid rgba(179, 157, 219, 0.3); }
+  .hero-title { font-size: 64px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
+  .hero-title span { background: linear-gradient(135deg, #b39ddb 0%, #fff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-subtitle { font-size: 18px; color: #9a9aa8; margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .hero-btn { background: #b39ddb; color: #0f0f12; border: none; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: .2s; text-transform: uppercase; letter-spacing: 1px; }
+  .hero-btn:hover { background: #c9b8e8; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(179, 157, 219, 0.3); }
+
+  /* Каталог */
+  .catalog-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 40px 40px 20px; position: relative; z-index: 1; }
+  .catalog-title { font-size: 28px; font-weight: 800; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
   .filter { background: rgba(23, 23, 28, 0.7); color: #b8b8c2; border: 1px solid #2a2a33; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 14px; transition: .15s; }
   .filter:hover { border-color: #b39ddb; color: #e8e8ed; }
   .filter.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; box-shadow: 0 0 10px rgba(179, 157, 219, 0.4); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; padding: 0 40px 80px; position: relative; z-index: 1; }
+  .card { background: rgba(23, 23, 28, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; overflow: hidden; transition: .3s; display: flex; flex-direction: column; }
+  .card:hover { transform: translateY(-8px); border-color: #b39ddb; box-shadow: 0 20px 40px rgba(0,0,0,.8), 0 0 20px rgba(179, 157, 219, 0.15); }
+  .card-img { height: 240px; display: flex; align-items: center; justify-content: center; font-size: 80px; background: linear-gradient(135deg, #1c1c24, #24242e); position: relative; }
+  .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #b39ddb; margin-bottom: 8px; font-weight: 600; }
+  .card-title { font-weight: 600; margin-bottom: 12px; font-size: 16px; line-height: 1.4; }
+  .card-price { color: #fff; font-weight: 800; font-size: 22px; margin-bottom: 16px; }
   
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; padding: 0 24px 60px; position: relative; z-index: 1; }
-  .card { background: rgba(23, 23, 28, 0.8); backdrop-filter: blur(4px); border: 1px solid #22222a; border-radius: 16px; overflow: hidden; transition: .2s; display: flex; flex-direction: column; }
-  .card:hover { transform: translateY(-4px); border-color: #b39ddb; box-shadow: 0 8px 30px rgba(0,0,0,.6), 0 0 15px rgba(179, 157, 219, 0.2); }
-  .card-img { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 64px; background: linear-gradient(135deg, #1c1c24, #24242e); }
-  .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-  .card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #7a7a8a; margin-bottom: 6px; }
-  .card-title { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
-  .card-price { color: #b39ddb; font-weight: 700; font-size: 19px; margin-bottom: 14px; }
-  
-  .sizes { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-  .size-btn { background: #1c1c24; color: #e8e8ed; border: 1px solid #33333d; padding: 6px 10px; border-radius: 6px; font-size: 13px; cursor: pointer; transition: .15s; }
+  .sizes { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .size-btn { background: rgba(15, 15, 18, 0.6); color: #e8e8ed; border: 1px solid #33333d; padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; transition: .15s; }
   .size-btn:hover:not(.disabled) { border-color: #b39ddb; }
   .size-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; }
-  .size-btn.disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+  .size-btn.disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
 
-  .add-btn { width: 100%; background: #b39ddb; color: #0f0f12; border: none; padding: 11px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 700; transition: .15s; margin-top: auto; }
-  .add-btn:hover:not(:disabled) { background: #c9b8e8; box-shadow: 0 0 15px rgba(179, 157, 219, 0.5); }
-  .add-btn:disabled { background: #33333d; color: #7a7a8a; cursor: not-allowed; }
+  .add-btn { width: 100%; background: #b39ddb; color: #0f0f12; border: none; padding: 14px; border-radius: 12px; cursor: pointer; font-size: 15px; font-weight: 800; transition: .2s; margin-top: auto; }
+  .add-btn:hover:not(:disabled) { background: #c9b8e8; box-shadow: 0 0 20px rgba(179, 157, 219, 0.4); }
+  .add-btn:disabled { background: #26262e; color: #5a5a68; cursor: not-allowed; }
 
   /* Корзина */
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.7); backdrop-filter: blur(3px); display: none; z-index: 20; }
   .overlay.open { display: block; }
-  .cart-panel { position: fixed; top: 0; right: -440px; width: 420px; max-width: 100%; height: 100%; background: rgba(20, 20, 26, 0.95); backdrop-filter: blur(10px); border-left: 1px solid rgba(179, 157, 219, 0.2); z-index: 21; transition: right .25s ease; display: flex; flex-direction: column; }
+  .cart-panel { position: fixed; top: 0; right: -440px; width: 420px; max-width: 100%; height: 100%; background: rgba(20, 20, 26, 0.95); backdrop-filter: blur(15px); border-left: 1px solid rgba(179, 157, 219, 0.2); z-index: 21; transition: right .25s ease; display: flex; flex-direction: column; }
   .cart-panel.open { right: 0; }
   .cart-header { padding: 20px; border-bottom: 1px solid rgba(179, 157, 219, 0.2); display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 700; }
   .cart-close { background: none; border: none; color: #b8b8c2; font-size: 26px; cursor: pointer; line-height: 1; }
@@ -94,20 +100,10 @@
   .empty { text-align: center; color: #6a6a78; padding: 50px 0; font-size: 15px; }
   .empty span { font-size: 40px; display: block; margin-bottom: 12px; }
 
-  /* Зимняя модалка (Frosted Glass) */
+  /* Модалка формы */
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 30; padding: 20px; }
   .modal.open { display: flex; }
-  .modal-content { 
-    background: rgba(23, 23, 28, 0.85); 
-    backdrop-filter: blur(15px); 
-    border: 1px solid rgba(179, 157, 219, 0.3); 
-    border-radius: 20px; 
-    padding: 28px; 
-    width: 100%; 
-    max-width: 420px; 
-    position: relative; 
-    box-shadow: 0 20px 50px rgba(0,0,0,.8), inset 0 0 20px rgba(179, 157, 219, 0.1); 
-  }
+  .modal-content { background: rgba(23, 23, 28, 0.85); backdrop-filter: blur(15px); border: 1px solid rgba(179, 157, 219, 0.3); border-radius: 20px; padding: 28px; width: 100%; max-width: 420px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.8), inset 0 0 20px rgba(179, 157, 219, 0.1); }
   .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #7a7a8a; font-size: 24px; cursor: pointer; transition: .15s; }
   .modal-close:hover { color: #fff; transform: rotate(90deg); }
   
@@ -134,6 +130,18 @@
   .btn-cancel:hover { background: #33333d; }
   .btn-submit { background: #34c759; color: #0f0f12; }
   .btn-submit:hover { background: #4ade6e; box-shadow: 0 0 15px rgba(52, 199, 89, 0.4); }
+
+  /* Адаптив */
+  @media (max-width: 768px) {
+    .hero-title { font-size: 42px; }
+    header { padding: 16px 20px; }
+    .catalog-header { flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px 20px 10px; }
+    .grid { padding: 0 20px 40px; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card-img { height: 160px; font-size: 50px; }
+  }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -151,7 +159,22 @@
   </button>
 </header>
 
-<div class="filters" id="filters"></div>
+<!-- Новый Главный Баннер -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Новая коллекция 2026</div>
+    <h1 class="hero-title">Одежда с <span>характером</span></h1>
+    <p class="hero-subtitle">Согревайся стильно этой зимой. Премиальное качество, оверсайз посадка и минималистичный дизайн для твоего гардероба.</p>
+    <button class="hero-btn" onclick="scrollToCatalog()">Смотреть каталог</button>
+  </div>
+</section>
+
+<!-- Каталог -->
+<div class="catalog-header" id="catalog">
+  <h2 class="catalog-title">Каталог товаров</h2>
+  <div class="filters" id="filters"></div>
+</div>
+
 <div class="grid" id="grid"></div>
 
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
@@ -170,7 +193,7 @@
 <div class="modal" id="modal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal()">×</button>
-    <div class="modal-title">Оформление вашего заказа! <span>❄️</span></div>
+    <div class="modal-title">Оформление заказа <span>❄️</span></div>
     <div class="modal-subtitle">Важно: заполните все данные правильно, в случае ошибки заказ не удастся оформить</div>
     
     <div class="form-group">
@@ -222,6 +245,11 @@
 </div>
 
 <script>
+// Плавный скролл к каталогу
+function scrollToCatalog() {
+  document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+}
+
 // Генератор снега
 function createSnow() {
   const container = document.getElementById('snow-container');
@@ -232,7 +260,7 @@ function createSnow() {
   const size = Math.random() * 10 + 8 + 'px';
   snowflake.style.fontSize = size;
   snowflake.style.left = Math.random() * 100 + 'vw';
-  snowflake.style.animationDuration = Math.random() * 3 + 4 + 's'; // от 4 до 7 секунд
+  snowflake.style.animationDuration = Math.random() * 3 + 4 + 's';
   snowflake.style.opacity = Math.random() * 0.5 + 0.3;
   
   container.appendChild(snowflake);
@@ -242,7 +270,7 @@ function createSnow() {
   }, 7000);
 }
 
-setInterval(createSnow, 200); // Создаем снежинку каждые 200мс
+setInterval(createSnow, 200);
 
 const products = [
   { id: 1, title: 'Худи oversize чёрное', price: 3490, emoji: '🖤', category: 'Худи', sizes: { S: true, M: true, L: true, XL: false } },
@@ -376,71 +404,4 @@ function closeCart() {
   document.getElementById('overlay').classList.remove('open');
 }
 
-function openModal() {
-  if (Object.keys(cart).length === 0) return;
-  closeCart();
-  document.getElementById('modal').classList.add('open');
-}
-
-function closeModal() {
-  document.getElementById('modal').classList.remove('open');
-}
-
-function selectMessenger(messenger) {
-  selectedMessenger = messenger;
-  document.querySelectorAll('.messenger-btn').forEach(btn => btn.classList.remove('active'));
-  document.getElementById(`btn-${messenger.toLowerCase()}`).classList.add('active');
-}
-
-async function submitOrder() {
-  const name = document.getElementById('orderName').value.trim();
-  const phone = document.getElementById('orderPhone').value.trim();
-  const username = document.getElementById('orderUsername').value.trim();
-  const address = document.getElementById('orderAddress').value.trim();
-
-  if (!name || !phone || !username || !address) {
-    alert('Пожалуйста, заполните все поля!');
-    return;
-  }
-
-  let message = "🛒 *Новый заказ!* ❄️\n\n";
-  for (let key in cart) {
-    const [id, size] = key.split('_');
-    const p = products.find(x => x.id == id);
-    if (p) message += `• ${p.title} (Размер: ${size}) — ${cart[key]} шт.\n`;
-  }
-  message += `\n💰 *Итого:* ${document.getElementById('cartTotal').textContent}\n`;
-  message += `\n👤 *Имя:* ${name}\n`;
-  message += `📞 *Тел:* ${phone}\n`;
-  message += `💬 *Связь:* ${selectedMessenger} (${username})\n`;
-  message += `📍 *Авито:* ${address}`;
-
-  const token = "9260419081:AAGqig4j-XNQJzV2RTTJo4RKCqMew4CtQOo";
-  const chatId = "8967776220";
-
-  try {
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: 'Markdown' })
-    });
-    alert('Заказ успешно оформлен! Я свяжусь с вами.');
-    cart = {};
-    updateCart();
-    closeModal();
-    document.getElementById('orderName').value = '';
-    document.getElementById('orderPhone').value = '';
-    document.getElementById('orderUsername').value = '';
-    document.getElementById('orderAddress').value = '';
-    selectMessenger('Telegram');
-  } catch (e) {
-    alert('Ошибка при отправке. Проверьте интернет.');
-  }
-}
-
-renderFilters();
-renderGrid();
-updateCart();
-</script>
-</body>
-</html>
+function open
