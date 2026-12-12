@@ -312,13 +312,36 @@ function closeCart() {
   document.getElementById('overlay').classList.remove('open');
 }
 
-function checkout() {
+async function checkout() {
   if (Object.keys(cart).length === 0) return;
-  const total = document.getElementById('cartTotal').textContent;
-  alert(`Заказ на ${total} оформлен!\n\n(заглушка — сюда потом вставим форму доставки и оплату)`);
-  cart = {};
-  updateCart();
-  closeCart();
+  
+  let message = "🛒 *Новый заказ!*\n\n";
+  for (let id in cart) {
+    const p = products.find(x => x.id == id);
+    message += `• ${p.title} — ${cart[id]} шт.\n`;
+  }
+  message += `\n💰 *Итого:* ${document.getElementById('cartTotal').textContent}`;
+  
+  const token = "9260419081:AAGqig4j-XNQJzV2RTTJo4RKCqMew4CtQOo";
+  const chatId = "8967776220";
+  
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ 
+        chat_id: chatId, 
+        text: message, 
+        parse_mode: 'Markdown' 
+      })
+    });
+    alert('Заказ отправлен! Я свяжусь с тобой.');
+    cart = {};
+    updateCart();
+    closeCart();
+  } catch (e) {
+    alert('Ошибка при отправке. Попробуй еще раз.');
+  }
 }
 
 renderFilters();
