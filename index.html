@@ -234,6 +234,10 @@
       </div>
     </div>
     <div class="form-group">
+      <label>Ваш юзернейм (ник) в мессенджере</label>
+      <input type="text" id="orderUsername" placeholder="@username или номер телефона">
+    </div>
+    <div class="form-group">
       <label>Адрес ближайшего пункта Авито</label>
       <input type="text" id="orderAddress" placeholder="ул. Ленина, д. 10">
     </div>
@@ -264,7 +268,7 @@ const categories = ['Все', ...new Set(products.map(p => p.category))];
 let activeCategory = 'Все';
 let cart = {}; 
 let selectedSizes = {}; 
-let selectedMessenger = 'Telegram'; // По умолчанию
+let selectedMessenger = 'Telegram'; 
 
 function renderFilters() {
   document.getElementById('filters').innerHTML = categories.map(c =>
@@ -394,7 +398,6 @@ function closeModal() {
   document.getElementById('modal').classList.remove('open');
 }
 
-// Логика выбора мессенджера
 function selectMessenger(messenger) {
   selectedMessenger = messenger;
   document.querySelectorAll('.messenger-btn').forEach(btn => btn.classList.remove('active'));
@@ -404,9 +407,10 @@ function selectMessenger(messenger) {
 async function submitOrder() {
   const name = document.getElementById('orderName').value.trim();
   const phone = document.getElementById('orderPhone').value.trim();
+  const username = document.getElementById('orderUsername').value.trim();
   const address = document.getElementById('orderAddress').value.trim();
 
-  if (!name || !phone || !address) {
+  if (!name || !phone || !username || !address) {
     alert('Пожалуйста, заполните все поля!');
     return;
   }
@@ -422,7 +426,7 @@ async function submitOrder() {
   message += `\n💰 *Итого:* ${document.getElementById('cartTotal').textContent}\n`;
   message += `\n👤 *Имя:* ${name}\n`;
   message += `📞 *Тел:* ${phone}\n`;
-  message += `💬 *Связь:* ${selectedMessenger}\n`; // Выбранный мессенджер
+  message += `💬 *Связь:* ${selectedMessenger} (${username})\n`;
   message += `📍 *Авито:* ${address}`;
 
   const token = "9260419081:AAGqig4j-XNQJzV2RTTJo4RKCqMew4CtQOo";
@@ -445,8 +449,8 @@ async function submitOrder() {
     
     document.getElementById('orderName').value = '';
     document.getElementById('orderPhone').value = '';
+    document.getElementById('orderUsername').value = '';
     document.getElementById('orderAddress').value = '';
-    // Возвращаем мессенджер по умолчанию
     selectMessenger('Telegram');
   } catch (e) {
     alert('Ошибка при отправке. Проверьте интернет и попробуйте снова.');
