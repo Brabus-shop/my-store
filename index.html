@@ -159,6 +159,25 @@
   .form-group label { display: block; font-size: 13px; color: #9a9aa8; margin-bottom: 6px; }
   .form-group input { width: 100%; background: #0f0f12; border: 1px solid #33333d; color: #e8e8ed; padding: 12px; border-radius: 8px; font-size: 15px; outline: none; }
   .form-group input:focus { border-color: #b39ddb; }
+  
+  /* Выбор мессенджера */
+  .messenger-options { display: flex; gap: 8px; margin-top: 4px; }
+  .messenger-btn {
+    flex: 1;
+    background: #0f0f12;
+    border: 1px solid #33333d;
+    color: #b8b8c2;
+    padding: 10px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    transition: .15s;
+  }
+  .messenger-btn:hover { border-color: #b39ddb; }
+  .messenger-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; }
+
   .modal-actions { display: flex; gap: 10px; margin-top: 24px; }
   .modal-actions button { flex: 1; padding: 12px; border-radius: 8px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
   .btn-cancel { background: #26262e; color: #e8e8ed; }
@@ -207,6 +226,14 @@
       <input type="tel" id="orderPhone" placeholder="+7 999 123-45-67">
     </div>
     <div class="form-group">
+      <label>Предпочитаемый мессенджер для связи</label>
+      <div class="messenger-options">
+        <div class="messenger-btn active" id="btn-telegram" onclick="selectMessenger('Telegram')">Telegram</div>
+        <div class="messenger-btn" id="btn-whatsapp" onclick="selectMessenger('WhatsApp')">WhatsApp</div>
+        <div class="messenger-btn" id="btn-max" onclick="selectMessenger('MAX')">MAX</div>
+      </div>
+    </div>
+    <div class="form-group">
       <label>Адрес ближайшего пункта Авито</label>
       <input type="text" id="orderAddress" placeholder="ул. Ленина, д. 10">
     </div>
@@ -237,6 +264,7 @@ const categories = ['Все', ...new Set(products.map(p => p.category))];
 let activeCategory = 'Все';
 let cart = {}; 
 let selectedSizes = {}; 
+let selectedMessenger = 'Telegram'; // По умолчанию
 
 function renderFilters() {
   document.getElementById('filters').innerHTML = categories.map(c =>
@@ -366,6 +394,13 @@ function closeModal() {
   document.getElementById('modal').classList.remove('open');
 }
 
+// Логика выбора мессенджера
+function selectMessenger(messenger) {
+  selectedMessenger = messenger;
+  document.querySelectorAll('.messenger-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById(`btn-${messenger.toLowerCase()}`).classList.add('active');
+}
+
 async function submitOrder() {
   const name = document.getElementById('orderName').value.trim();
   const phone = document.getElementById('orderPhone').value.trim();
@@ -387,6 +422,7 @@ async function submitOrder() {
   message += `\n💰 *Итого:* ${document.getElementById('cartTotal').textContent}\n`;
   message += `\n👤 *Имя:* ${name}\n`;
   message += `📞 *Тел:* ${phone}\n`;
+  message += `💬 *Связь:* ${selectedMessenger}\n`; // Выбранный мессенджер
   message += `📍 *Авито:* ${address}`;
 
   const token = "9260419081:AAGqig4j-XNQJzV2RTTJo4RKCqMew4CtQOo";
@@ -410,6 +446,8 @@ async function submitOrder() {
     document.getElementById('orderName').value = '';
     document.getElementById('orderPhone').value = '';
     document.getElementById('orderAddress').value = '';
+    // Возвращаем мессенджер по умолчанию
+    selectMessenger('Telegram');
   } catch (e) {
     alert('Ошибка при отправке. Проверьте интернет и попробуйте снова.');
   }
