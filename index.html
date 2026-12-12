@@ -31,7 +31,7 @@
   .logo { font-weight: 800; font-size: 22px; letter-spacing: 2px; line-height: 1.2; text-shadow: 0 0 10px rgba(179, 157, 219, 0.5); }
   .logo span { color: #b39ddb; }
   .slogan { font-size: 11px; color: #9a9aa8; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
-  .cart-btn { background: #1a1a22; color: #fff; border: 1px solid #33333d; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: .15s; position: relative; }
+  .cart-btn { background: #1a1a22; color: #fff; border: 1px solid #33333d; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: .15s; }
   .cart-btn:hover { background: #2f2f3a; border-color: #b39ddb; box-shadow: 0 0 15px rgba(179, 157, 219, 0.3); }
   .badge { background: #b39ddb; color: #0f0f12; font-weight: 700; border-radius: 20px; padding: 1px 8px; font-size: 13px; }
 
@@ -50,71 +50,54 @@
   .hero-subtitle { font-size: 18px; color: #9a9aa8; margin-bottom: 20px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.5; }
   .hero-gratitude { font-size: 14px; color: #b39ddb; margin-bottom: 40px; font-style: italic; }
   
-  .hero-btn { background: #b39ddb; color: #0f0f12; border: none; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: .2s; text-transform: uppercase; letter-spacing: 1px; position: relative; }
+  .hero-btn { background: #b39ddb; color: #0f0f12; border: none; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: .2s; text-transform: uppercase; letter-spacing: 1px; }
   .hero-btn:hover { background: #c9b8e8; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(179, 157, 219, 0.3); }
 
-  /* --- НАСТОЯЩИЙ СНЕГ НА КНОПКАХ (Код) --- */
-  .hero-btn::after, .add-btn::after, .checkout-btn::after, .cart-btn::after {
-    content: '';
-    position: absolute;
-    top: -12px;
-    left: 0;
-    width: 100%;
-    height: 20px;
-    background: radial-gradient(circle at 10px 20px, #fff 8px, transparent 9px),
-                radial-gradient(circle at 30px 15px, #fff 10px, transparent 11px),
-                radial-gradient(circle at 50px 22px, #fff 9px, transparent 10px),
-                radial-gradient(circle at 70px 12px, #fff 11px, transparent 12px),
-                radial-gradient(circle at 90px 20px, #fff 8px, transparent 9px),
-                radial-gradient(circle at 110px 15px, #fff 10px, transparent 11px),
-                radial-gradient(circle at 130px 22px, #fff 9px, transparent 10px),
-                radial-gradient(circle at 150px 12px, #fff 11px, transparent 12px);
-    background-size: 160px 100%;
-    background-repeat: repeat-x;
-    pointer-events: none;
-    z-index: 10;
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
+  /* --- ВТОРОЙ ЭКРАН (Навигация) --- */
+  #catalog-screen { padding: 100px 40px 60px; position: relative; z-index: 1; }
+  .nav-buttons { display: flex; gap: 20px; margin-bottom: 40px; animation: fadeUp 0.8s ease-out; }
+  .nav-btn { 
+    flex: 1; 
+    background: rgba(23, 23, 28, 0.7); 
+    border: 1px solid #2a2a33; 
+    padding: 20px; 
+    border-radius: 16px; 
+    cursor: pointer; 
+    color: #e8e8ed; 
+    font-size: 18px; 
+    font-weight: 700; 
+    text-align: center; 
+    transition: .2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
   }
+  .nav-btn:hover { border-color: #b39ddb; background: rgba(179, 157, 219, 0.05); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+  .nav-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; box-shadow: 0 0 20px rgba(179, 157, 219, 0.3); }
+  .nav-btn svg { width: 28px; height: 28px; fill: currentColor; }
 
-  /* Дед Мороз и Елочка (картинки) */
-  .decorations { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
-  .tree { 
-    position: absolute; 
-    bottom: 0; 
-    left: -2%; 
-    width: 350px;
-    height: auto;
-    opacity: 0.9; 
-    animation: treeSway 4s ease-in-out infinite alternate; 
-    filter: drop-shadow(0 0 30px rgba(0,255,100,0.3));
-  }
-  .santa { 
-    position: absolute; 
-    bottom: 0; 
-    right: -2%; 
-    width: 300px;
-    height: auto;
-    opacity: 0.9; 
-    animation: santaJump 3s ease-in-out infinite alternate; 
-    filter: drop-shadow(0 0 30px rgba(255,0,0,0.3));
-  }
-  @keyframes treeSway { 0% { transform: rotate(-2deg) scale(1); } 100% { transform: rotate(2deg) scale(1.02); } }
-  @keyframes santaJump { 0% { transform: translateY(0) rotate(-1deg); } 100% { transform: translateY(-15px) rotate(1deg); } }
+  /* Контентные блоки */
+  .content-section { display: none; animation: fadeUp 0.5s ease-out; }
+  .content-section.active { display: block; }
 
-  /* Каталог */
-  #catalog-screen { padding: 100px 0 80px; position: relative; z-index: 1; }
-  .catalog-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 40px 30px; }
-  .catalog-title { font-size: 32px; font-weight: 800; display: flex; align-items: center; gap: 16px; }
-  .back-btn { background: transparent; color: #b39ddb; border: 1px solid #b39ddb; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; transition: .15s; display: flex; align-items: center; gap: 6px; }
-  .back-btn:hover { background: rgba(179, 157, 219, 0.1); }
-  
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-  .filter { background: rgba(23, 23, 28, 0.7); color: #b8b8c2; border: 1px solid #2a2a33; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 14px; transition: .15s; }
-  .filter:hover { border-color: #b39ddb; color: #e8e8ed; }
-  .filter.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; box-shadow: 0 0 10px rgba(179, 157, 219, 0.4); }
+  /* Блок "О нас" */
+  .about-content { background: rgba(20, 20, 26, 0.6); border: 1px solid #26262e; border-radius: 20px; padding: 40px; max-width: 800px; margin: 0 auto; line-height: 1.8; }
+  .about-title { font-size: 28px; font-weight: 800; margin-bottom: 20px; color: #b39ddb; }
+  .about-text { font-size: 16px; color: #b8b8c2; margin-bottom: 15px; }
+  .about-text:last-child { margin-bottom: 0; }
+
+  /* Блок "Контакты" */
+  .contacts-content { background: rgba(20, 20, 26, 0.6); border: 1px solid #26262e; border-radius: 20px; padding: 40px; max-width: 800px; margin: 0 auto; text-align: center; }
+  .contacts-title { font-size: 28px; font-weight: 800; margin-bottom: 20px; color: #b39ddb; }
+  .contacts-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .contact-link { display: flex; align-items: center; gap: 10px; background: #1a1a22; padding: 15px 25px; border-radius: 12px; text-decoration: none; color: #e8e8ed; font-weight: 600; border: 1px solid #33333d; transition: .2s; }
+  .contact-link:hover { border-color: #b39ddb; background: #2f2f3a; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+  .contact-link svg { width: 24px; height: 24px; }
 
   /* Сетка товаров */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; padding: 0 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
   
   .card { 
     background: rgba(20, 20, 26, 0.7); 
@@ -129,34 +112,8 @@
     animation: cardFadeIn 0.6s ease forwards;
     transition: border-color .3s, box-shadow .3s, transform .3s;
   }
-  @keyframes cardFadeIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
+  @keyframes cardFadeIn { to { opacity: 1; transform: translateY(0); } }
   .card:hover { border-color: #b39ddb; box-shadow: 0 20px 40px rgba(0,0,0,.8), 0 0 20px rgba(179, 157, 219, 0.15); transform: translateY(-5px); }
-
-  /* --- НАСТОЯЩИЙ СНЕГ НА КАРТОЧКАХ (Код) --- */
-  .card::before {
-    content: '';
-    position: absolute;
-    top: -15px;
-    left: 0;
-    width: 100%;
-    height: 25px;
-    background: radial-gradient(circle at 15px 25px, #fff 10px, transparent 11px),
-                radial-gradient(circle at 40px 18px, #fff 12px, transparent 13px),
-                radial-gradient(circle at 65px 25px, #fff 10px, transparent 11px),
-                radial-gradient(circle at 90px 15px, #fff 14px, transparent 15px),
-                radial-gradient(circle at 115px 22px, #fff 11px, transparent 12px),
-                radial-gradient(circle at 140px 18px, #fff 12px, transparent 13px),
-                radial-gradient(circle at 165px 25px, #fff 10px, transparent 11px),
-                radial-gradient(circle at 190px 15px, #fff 13px, transparent 14px);
-    background-size: 200px 100%;
-    background-repeat: repeat-x;
-    pointer-events: none;
-    z-index: 10;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
-  }
 
   .card-img { height: 240px; display: flex; align-items: center; justify-content: center; font-size: 80px; background: linear-gradient(135deg, #1c1c24, #24242e); border-radius: 20px 20px 0 0; overflow: hidden; }
   .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 1; }
@@ -170,7 +127,7 @@
   .size-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; }
   .size-btn.disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
 
-  .add-btn { width: 100%; background: #b39ddb; color: #0f0f12; border: none; padding: 14px; border-radius: 12px; cursor: pointer; font-size: 15px; font-weight: 800; transition: .2s; margin-top: auto; position: relative; }
+  .add-btn { width: 100%; background: #b39ddb; color: #0f0f12; border: none; padding: 14px; border-radius: 12px; cursor: pointer; font-size: 15px; font-weight: 800; transition: .2s; margin-top: auto; }
   .add-btn:hover:not(:disabled) { background: #c9b8e8; box-shadow: 0 0 20px rgba(179, 157, 219, 0.4); }
   .add-btn:disabled { background: #26262e; color: #5a5a68; cursor: not-allowed; }
 
@@ -229,19 +186,13 @@
   @media (max-width: 768px) {
     .hero-title { font-size: 42px; }
     header { padding: 16px 20px; }
-    .catalog-header { flex-direction: column; align-items: flex-start; gap: 16px; padding: 0 20px 20px; }
-    .grid { padding: 0 20px; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .nav-buttons { flex-direction: column; gap: 10px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 16px; }
     .card-img { height: 160px; font-size: 50px; }
-    #catalog-screen { padding-top: 90px; }
-    .tree { width: 150px; }
-    .santa { width: 120px; }
-    .hero-btn::after, .add-btn::after, .checkout-btn::after, .cart-btn::after { height: 15px; top: -10px; background-size: 120px 100%; }
-    .card::before { height: 20px; top: -12px; background-size: 150px 100%; }
+    #catalog-screen { padding: 90px 20px 40px; }
   }
   @media (max-width: 480px) {
     .grid { grid-template-columns: 1fr; }
-    .tree { width: 100px; }
-    .santa { width: 80px; }
   }
 </style>
 </head>
@@ -260,28 +211,65 @@
 </header>
 
 <section id="hero-screen" class="screen active">
-  <div class="decorations">
-    <img src="https://png.pngtree.com/png-clipart/20241216/original/pngtree-christmas-tree-and-gift-png-image_17951453.png" class="tree" alt="Елка">
-    <img src="https://i.pinimg.com/originals/9b/80/d2/9b80d20b418959fcec1f5bcd10352386.jpg" class="santa" alt="Дед Мороз">
-  </div>
   <div class="hero-content">
     <div class="hero-tag">Новая коллекция 2026</div>
     <h1 class="hero-title">Одежда с <span>характером</span></h1>
     <p class="hero-subtitle">Согревайся стильно этой зимой. Премиальное качество, оверсайз посадка и минималистичный дизайн для твоего гардероба.</p>
     <p class="hero-gratitude">Мы очень признательны, что вы выбрали именно наш бренд одежды</p>
-    <button class="hero-btn" onclick="showScreen('catalog')">Смотреть каталог</button>
+    <button class="hero-btn" onclick="showScreen('catalog')">Перейти в магазин</button>
   </div>
 </section>
 
 <section id="catalog-screen" class="screen">
-  <div class="catalog-header">
-    <div class="catalog-title">
-      <button class="back-btn" onclick="showScreen('hero')">← Назад</button>
-      Каталог товаров
-    </div>
-    <div class="filters" id="filters"></div>
+  <div class="nav-buttons">
+    <button class="nav-btn active" onclick="switchTab('products', this)">
+      <svg viewBox="0 0 24 24"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/></svg>
+      Перейти к товарам
+    </button>
+    <button class="nav-btn" onclick="switchTab('about', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      Что вам интересно знать о нас
+    </button>
+    <button class="nav-btn" onclick="switchTab('contacts', this)">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      Контактные данные
+    </button>
   </div>
-  <div class="grid" id="grid"></div>
+
+  <!-- Блок товаров -->
+  <div id="tab-products" class="content-section active">
+    <div class="filters" id="filters" style="margin-bottom: 30px; justify-content: center;"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- Блок О нас -->
+  <div id="tab-about" class="content-section">
+    <div class="about-content">
+      <div class="about-title">BRATUS WEAR — это больше, чем просто одежда</div>
+      <p class="about-text">Мы создаем вещи для тех, кто ценит комфорт, качество и уникальный стиль. Наш бренд зародился из идеи, что одежда должна не просто носиться, а подчеркивать индивидуальность.</p>
+      <p class="about-text">Мы используем только премиальные ткани и современные технологии пошива, чтобы каждая вещь служила вам долгие годы. Оверсайз посадка, минималистичный дизайн и внимание к деталям — это наш почерк.</p>
+      <p class="about-text">Спасибо, что выбираете нас. Мы делаем все, чтобы вы чувствовали себя уверенно и стильно каждый день.</p>
+    </div>
+  </div>
+
+  <!-- Блок Контакты -->
+  <div id="tab-contacts" class="content-section">
+    <div class="contacts-content">
+      <div class="contacts-title">Свяжитесь с нами</div>
+      <p class="about-text" style="text-align: center; margin-bottom: 30px;">У вас есть вопросы по заказу, размерам или доставке? Мы всегда на связи!</p>
+      <div class="contacts-grid">
+        <a href="https://t.me/твой_телеграм" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="#b39ddb"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          Telegram
+        </a>
+        <a href="https://wa.me/твой_номер" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.47.8 3.12 1.22 4.79 1.22 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
@@ -359,6 +347,17 @@ function showScreen(screenId) {
     document.getElementById(screenId + '-screen').classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, 50);
+}
+
+// Переключение вкладок (Товары / О нас / Контакты)
+function switchTab(tabId, btn) {
+  // Убираем активный класс у всех кнопок и блоков
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+  
+  // Добавляем активный класс нажат
+  btn.classList.add('active');
+  document.getElementById('tab-' + tabId).classList.add('active');
 }
 
 // Снег
