@@ -6,14 +6,16 @@
 <title>BRATUS WEAR — Зимняя коллекция</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: #0a0a0f; color: #e8e8ed; min-height: 100vh; overflow-x: hidden; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: #07070a; color: #e8e8ed; min-height: 100vh; overflow-x: hidden; }
   
-  /* Зимний фон */
+  /* Новый зимний фон */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle at 50% 0%, rgba(179, 157, 219, 0.15) 0%, transparent 60%);
+    background: radial-gradient(circle at 20% 30%, rgba(40, 40, 60, 1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(25, 25, 40, 1) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a10 0%, #0f0f18 100%);
     pointer-events: none;
     z-index: 0;
   }
@@ -24,20 +26,20 @@
   @keyframes fall { 0% { transform: translateY(-10px) rotate(0deg); } 100% { transform: translateY(105vh) rotate(360deg); } }
 
   /* Шапка */
-  header { background: rgba(23, 23, 28, 0.7); backdrop-filter: blur(15px); padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(179, 157, 219, 0.1); position: fixed; top: 0; width: 100%; z-index: 50; transition: .3s; }
+  header { background: rgba(10, 10, 15, 0.6); backdrop-filter: blur(15px); padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(179, 157, 219, 0.1); position: fixed; top: 0; width: 100%; z-index: 50; }
   .logo-wrapper { display: flex; flex-direction: column; cursor: pointer; }
   .logo { font-weight: 800; font-size: 22px; letter-spacing: 2px; line-height: 1.2; text-shadow: 0 0 10px rgba(179, 157, 219, 0.5); }
   .logo span { color: #b39ddb; }
   .slogan { font-size: 11px; color: #9a9aa8; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
-  .cart-btn { background: #26262e; color: #fff; border: 1px solid #33333d; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: .15s; }
+  .cart-btn { background: #1a1a22; color: #fff; border: 1px solid #33333d; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: .15s; }
   .cart-btn:hover { background: #2f2f3a; border-color: #b39ddb; box-shadow: 0 0 15px rgba(179, 157, 219, 0.3); }
   .badge { background: #b39ddb; color: #0f0f12; font-weight: 700; border-radius: 20px; padding: 1px 8px; font-size: 13px; }
 
-  /* Экраны (Титульный и Каталог) */
+  /* Экраны */
   .screen { min-height: 100vh; display: none; flex-direction: column; padding-top: 80px; opacity: 0; transition: opacity 0.5s ease-in-out; }
   .screen.active { display: flex; opacity: 1; }
 
-  /* Титульный экран (Hero) */
+  /* Титульный экран */
   #hero-screen { justify-content: center; align-items: center; text-align: center; padding: 80px 24px; position: relative; z-index: 1; }
   .hero-content { position: relative; max-width: 800px; margin: 0 auto; animation: fadeUp 1s ease-out; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
@@ -45,11 +47,20 @@
   .hero-tag { display: inline-block; background: rgba(179, 157, 219, 0.1); color: #b39ddb; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; border: 1px solid rgba(179, 157, 219, 0.3); }
   .hero-title { font-size: 64px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
   .hero-title span { background: linear-gradient(135deg, #b39ddb 0%, #fff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero-subtitle { font-size: 18px; color: #9a9aa8; margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .hero-subtitle { font-size: 18px; color: #9a9aa8; margin-bottom: 20px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .hero-gratitude { font-size: 14px; color: #b39ddb; margin-bottom: 40px; font-style: italic; }
+  
   .hero-btn { background: #b39ddb; color: #0f0f12; border: none; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: .2s; text-transform: uppercase; letter-spacing: 1px; }
   .hero-btn:hover { background: #c9b8e8; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(179, 157, 219, 0.3); }
 
-  /* Экран Каталога */
+  /* Дед Мороз и Елочка */
+  .decorations { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .tree { position: absolute; bottom: 0; left: 5%; font-size: 120px; opacity: 0.8; animation: sway 3s ease-in-out infinite alternate; }
+  .santa { position: absolute; bottom: 0; right: 5%; font-size: 100px; opacity: 0.8; animation: bob 2s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+  /* Каталог */
   #catalog-screen { padding: 100px 0 80px; position: relative; z-index: 1; }
   .catalog-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 40px 30px; }
   .catalog-title { font-size: 32px; font-weight: 800; display: flex; align-items: center; gap: 16px; }
@@ -61,10 +72,56 @@
   .filter:hover { border-color: #b39ddb; color: #e8e8ed; }
   .filter.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; box-shadow: 0 0 10px rgba(179, 157, 219, 0.4); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; padding: 0 40px; }
-  .card { background: rgba(23, 23, 28, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; overflow: hidden; transition: .3s; display: flex; flex-direction: column; }
-  .card:hover { transform: translateY(-8px); border-color: #b39ddb; box-shadow: 0 20px 40px rgba(0,0,0,.8), 0 0 20px rgba(179, 157, 219, 0.15); }
-  .card-img { height: 240px; display: flex; align-items: center; justify-content: center; font-size: 80px; background: linear-gradient(135deg, #1c1c24, #24242e); position: relative; }
+  /* Сетка товаров */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; padding: 0 40px; }
+  
+  /* Карточки с анимацией появления */
+  .card { 
+    background: rgba(20, 20, 26, 0.7); 
+    backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255, 255, 255, 0.05); 
+    border-radius: 20px; 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column; 
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: cardFadeIn 0.6s ease forwards;
+  }
+  @keyframes cardFadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:hover { border-color: #b39ddb; box-shadow: 0 20px 40px rgba(0,0,0,.8), 0 0 20px rgba(179, 157, 219, 0.15); }
+  
+  /* Снег на карточках */
+  .card::after {
+    content: '❄';
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    font-size: 40px;
+    color: #fff;
+    opacity: 0.8;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    transform: rotate(15deg);
+    pointer-events: none;
+  }
+  .card::before {
+    content: '❄';
+    position: absolute;
+    top: -5px;
+    left: 15px;
+    font-size: 20px;
+    color: #fff;
+    opacity: 0.5;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    transform: rotate(-10deg);
+    pointer-events: none;
+  }
+
+  .card-img { height: 240px; display: flex; align-items: center; justify-content: center; font-size: 80px; background: linear-gradient(135deg, #1c1c24, #24242e); }
   .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
   .card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #b39ddb; margin-bottom: 8px; font-weight: 600; }
   .card-title { font-weight: 600; margin-bottom: 12px; font-size: 16px; line-height: 1.4; }
@@ -80,7 +137,7 @@
   .add-btn:hover:not(:disabled) { background: #c9b8e8; box-shadow: 0 0 20px rgba(179, 157, 219, 0.4); }
   .add-btn:disabled { background: #26262e; color: #5a5a68; cursor: not-allowed; }
 
-  /* Корзина */
+  /* Корзина и Модалка (без изменений) */
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.7); backdrop-filter: blur(3px); display: none; z-index: 20; }
   .overlay.open { display: block; }
   .cart-panel { position: fixed; top: 0; right: -440px; width: 420px; max-width: 100%; height: 100%; background: rgba(20, 20, 26, 0.95); backdrop-filter: blur(15px); border-left: 1px solid rgba(179, 157, 219, 0.2); z-index: 100; transition: right .25s ease; display: flex; flex-direction: column; }
@@ -107,17 +164,13 @@
   .empty { text-align: center; color: #6a6a78; padding: 50px 0; font-size: 15px; }
   .empty span { font-size: 40px; display: block; margin-bottom: 12px; }
 
-  /* Модалка формы */
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
   .modal.open { display: flex; }
   .modal-content { background: rgba(23, 23, 28, 0.85); backdrop-filter: blur(15px); border: 1px solid rgba(179, 157, 219, 0.3); border-radius: 20px; padding: 28px; width: 100%; max-width: 420px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.8), inset 0 0 20px rgba(179, 157, 219, 0.1); }
   .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #7a7a8a; font-size: 24px; cursor: pointer; transition: .15s; }
   .modal-close:hover { color: #fff; transform: rotate(90deg); }
-  
   .modal-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-  .modal-title span { font-size: 18px; }
   .modal-subtitle { font-size: 13px; color: #9a9aa8; margin-bottom: 24px; line-height: 1.4; }
-  
   .form-group { margin-bottom: 16px; }
   .form-group label { display: block; font-size: 12px; color: #9a9aa8; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
   .input-wrapper { position: relative; display: flex; align-items: center; }
@@ -125,12 +178,10 @@
   .form-group input { width: 100%; background: rgba(15, 15, 18, 0.6); border: 1px solid #33333d; color: #e8e8ed; padding: 12px 12px 12px 40px; border-radius: 10px; font-size: 15px; outline: none; transition: .15s; }
   .form-group input:focus { border-color: #b39ddb; background: rgba(15, 15, 18, 0.9); box-shadow: 0 0 10px rgba(179, 157, 219, 0.2); }
   .form-group input:focus + svg { fill: #b39ddb; }
-  
   .messenger-options { display: flex; gap: 8px; margin-top: 4px; }
   .messenger-btn { flex: 1; background: rgba(15, 15, 18, 0.6); border: 1px solid #33333d; color: #b8b8c2; padding: 12px 0; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; text-align: center; transition: .15s; }
   .messenger-btn:hover { border-color: #b39ddb; }
   .messenger-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; box-shadow: 0 0 10px rgba(179, 157, 219, 0.4); }
-
   .modal-actions { display: flex; gap: 12px; margin-top: 28px; }
   .modal-actions button { flex: 1; padding: 14px; border-radius: 10px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; transition: .15s; }
   .btn-cancel { background: #26262e; color: #e8e8ed; }
@@ -138,7 +189,6 @@
   .btn-submit { background: #34c759; color: #0f0f12; }
   .btn-submit:hover { background: #4ade6e; box-shadow: 0 0 15px rgba(52, 199, 89, 0.4); }
 
-  /* Адаптив */
   @media (max-width: 768px) {
     .hero-title { font-size: 42px; }
     header { padding: 16px 20px; }
@@ -146,6 +196,8 @@
     .grid { padding: 0 20px; grid-template-columns: 1fr 1fr; gap: 16px; }
     .card-img { height: 160px; font-size: 50px; }
     #catalog-screen { padding-top: 90px; }
+    .tree { font-size: 70px; left: 2%; }
+    .santa { font-size: 60px; right: 2%; }
   }
   @media (max-width: 480px) {
     .grid { grid-template-columns: 1fr; }
@@ -154,10 +206,8 @@
 </head>
 <body>
 
-<!-- Контейнер для снега -->
 <div id="snow-container"></div>
 
-<!-- Шапка -->
 <header>
   <div class="logo-wrapper" onclick="showScreen('hero')">
     <div class="logo">BRATUS WEAR<span>.</span></div>
@@ -168,17 +218,20 @@
   </button>
 </header>
 
-<!-- ЭКРАН 1: Титульный лист -->
 <section id="hero-screen" class="screen active">
+  <div class="decorations">
+    <div class="tree">🎄</div>
+    <div class="santa">🎅</div>
+  </div>
   <div class="hero-content">
     <div class="hero-tag">Новая коллекция 2026</div>
     <h1 class="hero-title">Одежда с <span>характером</span></h1>
     <p class="hero-subtitle">Согревайся стильно этой зимой. Премиальное качество, оверсайз посадка и минималистичный дизайн для твоего гардероба.</p>
+    <p class="hero-gratitude">Мы очень признательны, что вы выбрали именно наш бренд одежды</p>
     <button class="hero-btn" onclick="showScreen('catalog')">Смотреть каталог</button>
   </div>
 </section>
 
-<!-- ЭКРАН 2: Каталог -->
 <section id="catalog-screen" class="screen">
   <div class="catalog-header">
     <div class="catalog-title">
@@ -190,7 +243,6 @@
   <div class="grid" id="grid"></div>
 </section>
 
-<!-- Корзина -->
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 <div class="cart-panel" id="cartPanel">
   <div class="cart-header">
@@ -204,7 +256,6 @@
   </div>
 </div>
 
-<!-- Модалка оформления заказа -->
 <div class="modal" id="modal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal()">×</button>
@@ -260,7 +311,7 @@
 </div>
 
 <script>
-// --- Смена экранов ---
+// Смена экранов
 function showScreen(screenId) {
   document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
   setTimeout(() => {
@@ -269,29 +320,23 @@ function showScreen(screenId) {
   }, 50);
 }
 
-// --- Генератор снега ---
+// Снег
 function createSnow() {
   const container = document.getElementById('snow-container');
   const snowflake = document.createElement('div');
   snowflake.classList.add('snowflake');
   snowflake.innerHTML = '❄';
-  
   const size = Math.random() * 10 + 8 + 'px';
   snowflake.style.fontSize = size;
   snowflake.style.left = Math.random() * 100 + 'vw';
   snowflake.style.animationDuration = Math.random() * 3 + 4 + 's';
   snowflake.style.opacity = Math.random() * 0.5 + 0.3;
-  
   container.appendChild(snowflake);
-  
-  setTimeout(() => {
-    snowflake.remove();
-  }, 7000);
+  setTimeout(() => snowflake.remove(), 7000);
 }
-
 setInterval(createSnow, 200);
 
-// --- Данные и логика магазина ---
+// Данные
 const products = [
   { id: 1, title: 'Худи oversize чёрное', price: 3490, emoji: '🖤', category: 'Худи', sizes: { S: true, M: true, L: true, XL: false } },
   { id: 2, title: 'Худи серое меланж', price: 3290, emoji: '🩶', category: 'Худи', sizes: { S: false, M: true, L: true, XL: true } },
@@ -327,7 +372,9 @@ function setCategory(c) {
 
 function renderGrid() {
   const list = products.filter(p => activeCategory === 'Все' || p.category === activeCategory);
-  document.getElementById('grid').innerHTML = list.map(p => {
+  
+  // Анимация появления по одной
+  document.getElementById('grid').innerHTML = list.map((p, index) => {
     const hasStock = Object.values(p.sizes).some(v => v === true);
     const sizesHtml = Object.entries(p.sizes).map(([size, available]) => {
       const isSelected = selectedSizes[p.id] === size;
@@ -336,7 +383,7 @@ function renderGrid() {
     }).join('');
 
     return `
-      <div class="card">
+      <div class="card" style="animation-delay: ${index * 0.1}s;">
         <div class="card-img">${p.emoji}</div>
         <div class="card-body">
           <div class="card-cat">${p.category}</div>
@@ -486,7 +533,6 @@ async function submitOrder() {
   }
 }
 
-// Инициализация
 renderFilters();
 renderGrid();
 updateCart();
