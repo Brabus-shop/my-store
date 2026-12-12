@@ -8,7 +8,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: #07070a; color: #e8e8ed; min-height: 100vh; overflow-x: hidden; }
   
-  /* Новый зимний фон */
+  /* Зимний фон */
   body::before {
     content: '';
     position: fixed;
@@ -55,32 +55,10 @@
 
   /* Анимированные Дед Мороз и Елочка */
   .decorations { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .tree { 
-    position: absolute; 
-    bottom: 0; 
-    left: 5%; 
-    font-size: 120px; 
-    opacity: 0.9; 
-    animation: treeSway 3s ease-in-out infinite alternate; 
-    filter: drop-shadow(0 0 20px rgba(0,255,100,0.2));
-  }
-  .santa { 
-    position: absolute; 
-    bottom: 0; 
-    right: 5%; 
-    font-size: 100px; 
-    opacity: 0.9; 
-    animation: santaJump 2s ease-in-out infinite alternate; 
-    filter: drop-shadow(0 0 20px rgba(255,0,0,0.2));
-  }
-  @keyframes treeSway { 
-    0% { transform: rotate(-3deg) scale(1); } 
-    100% { transform: rotate(3deg) scale(1.05); } 
-  }
-  @keyframes santaJump { 
-    0% { transform: translateY(0) rotate(-2deg); } 
-    100% { transform: translateY(-20px) rotate(2deg); } 
-  }
+  .tree { position: absolute; bottom: 0; left: 5%; font-size: 120px; opacity: 0.9; animation: treeSway 3s ease-in-out infinite alternate; filter: drop-shadow(0 0 20px rgba(0,255,100,0.2)); }
+  .santa { position: absolute; bottom: 0; right: 5%; font-size: 100px; opacity: 0.9; animation: santaJump 2s ease-in-out infinite alternate; filter: drop-shadow(0 0 20px rgba(255,0,0,0.2)); }
+  @keyframes treeSway { 0% { transform: rotate(-3deg) scale(1); } 100% { transform: rotate(3deg) scale(1.05); } }
+  @keyframes santaJump { 0% { transform: translateY(0) rotate(-2deg); } 100% { transform: translateY(-20px) rotate(2deg); } }
 
   /* Каталог */
   #catalog-screen { padding: 100px 0 80px; position: relative; z-index: 1; }
@@ -97,7 +75,6 @@
   /* Сетка товаров */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; padding: 0 40px; }
   
-  /* Карточки с анимацией появления */
   .card { 
     background: rgba(20, 20, 26, 0.7); 
     backdrop-filter: blur(10px); 
@@ -110,7 +87,7 @@
     opacity: 0;
     transform: translateY(20px);
     animation: cardFadeIn 0.6s ease forwards;
-    transition: .3s;
+    transition: border-color .3s, box-shadow .3s, transform .3s;
   }
   @keyframes cardFadeIn {
     to { opacity: 1; transform: translateY(0); }
@@ -118,7 +95,7 @@
 
   .card:hover { border-color: #b39ddb; box-shadow: 0 20px 40px rgba(0,0,0,.8), 0 0 20px rgba(179, 157, 219, 0.15); transform: translateY(-5px); }
   
-  /* Анимированный снег на карточках */
+  /* Снег на карточках */
   .card::after {
     content: '❄';
     position: absolute;
@@ -405,10 +382,12 @@ function renderGrid() {
   
   document.getElementById('grid').innerHTML = list.map((p, index) => {
     const hasStock = Object.values(p.sizes).some(v => v === true);
+    
+    // Если размер уже выбран, помечаем его активным
     const sizesHtml = Object.entries(p.sizes).map(([size, available]) => {
       const isSelected = selectedSizes[p.id] === size;
       return `<button class="size-btn ${available ? '' : 'disabled'} ${isSelected ? 'active' : ''}" 
-              onclick="selectSize(${p.id}, '${size}')" ${available ? '' : 'disabled'}>${size}</button>`;
+              onclick="selectSize(event, ${p.id}, '${size}')" ${available ? '' : 'disabled'}>${size}</button>`;
     }).join('');
 
     return `
@@ -418,7 +397,7 @@ function renderGrid() {
           <div class="card-cat">${p.category}</div>
           <div class="card-title">${p.title}</div>
           <div class="card-price">${p.price.toLocaleString('ru-RU')} ₽</div>
-          <div class="sizes">${sizesHtml}</div>
+          <div class="sizes" id="sizes-${p.id}">${sizesHtml}</div>
           <button class="add-btn" onclick="addToCart(${p.id})" ${hasStock ? '' : 'disabled'}>
             ${hasStock ? 'В корзину' : 'Нет в наличии'}
           </button>
@@ -428,9 +407,18 @@ function renderGrid() {
   }).join('');
 }
 
-function selectSize(productId, size) {
+// Новая функция выбора размера (без перерисовки всего каталога)
+function selectSize(event, productId, size) {
   selectedSizes[productId] = size;
-  renderGrid();
+  
+  // Находим контейнер с размерами именно этого товара
+  const container = document.getElementById(`sizes-${productId}`);
+  if (container) {
+    // Убираем класс active у всех кнопок в этом контейнере
+    container.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+    // Добавляем класс active на нажатую кнопку
+    event.target.classList.add('active');
+  }
 }
 
 function addToCart(id) {
