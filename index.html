@@ -6,124 +6,38 @@
 <title>BRATUS WEAR — магазин одежды</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-    background: #0f0f12;
-    color: #e8e8ed;
-    min-height: 100vh;
-  }
-  header {
-    background: #17171c;
-    padding: 16px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #26262e;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: #0f0f12; color: #e8e8ed; min-height: 100vh; }
+  header { background: #17171c; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #26262e; position: sticky; top: 0; z-index: 10; }
   .logo-wrapper { display: flex; flex-direction: column; }
   .logo { font-weight: 800; font-size: 22px; letter-spacing: 2px; line-height: 1.2; }
   .logo span { color: #b39ddb; }
   .slogan { font-size: 11px; color: #7a7a8a; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
-  .cart-btn {
-    background: #26262e;
-    color: #fff;
-    border: 1px solid #33333d;
-    padding: 10px 18px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 15px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: .15s;
-  }
+  .cart-btn { background: #26262e; color: #fff; border: 1px solid #33333d; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: .15s; }
   .cart-btn:hover { background: #2f2f3a; border-color: #b39ddb; }
-  .badge {
-    background: #b39ddb;
-    color: #0f0f12;
-    font-weight: 700;
-    border-radius: 20px;
-    padding: 1px 8px;
-    font-size: 13px;
-  }
+  .badge { background: #b39ddb; color: #0f0f12; font-weight: 700; border-radius: 20px; padding: 1px 8px; font-size: 13px; }
   .filters { display: flex; gap: 8px; padding: 20px 24px; flex-wrap: wrap; }
-  .filter {
-    background: #17171c;
-    color: #b8b8c2;
-    border: 1px solid #2a2a33;
-    padding: 8px 16px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: .15s;
-  }
+  .filter { background: #17171c; color: #b8b8c2; border: 1px solid #2a2a33; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 14px; transition: .15s; }
   .filter:hover { border-color: #b39ddb; color: #e8e8ed; }
   .filter.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 20px;
-    padding: 0 24px 60px;
-  }
-  .card {
-    background: #17171c;
-    border: 1px solid #22222a;
-    border-radius: 16px;
-    overflow: hidden;
-    transition: .2s;
-    display: flex;
-    flex-direction: column;
-  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; padding: 0 24px 60px; }
+  .card { background: #17171c; border: 1px solid #22222a; border-radius: 16px; overflow: hidden; transition: .2s; display: flex; flex-direction: column; }
   .card:hover { transform: translateY(-4px); border-color: #3a3a46; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
-  .card-img {
-    height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 64px;
-    background: linear-gradient(135deg, #1c1c24, #24242e);
-  }
+  .card-img { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 64px; background: linear-gradient(135deg, #1c1c24, #24242e); }
   .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
   .card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #7a7a8a; margin-bottom: 6px; }
   .card-title { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
   .card-price { color: #b39ddb; font-weight: 700; font-size: 19px; margin-bottom: 14px; }
   
-  /* Размеры */
   .sizes { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-  .size-btn {
-    background: #1c1c24;
-    color: #e8e8ed;
-    border: 1px solid #33333d;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: .15s;
-  }
+  .size-btn { background: #1c1c24; color: #e8e8ed; border: 1px solid #33333d; padding: 6px 10px; border-radius: 6px; font-size: 13px; cursor: pointer; transition: .15s; }
   .size-btn:hover:not(.disabled) { border-color: #b39ddb; }
   .size-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; }
   .size-btn.disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
 
-  .add-btn {
-    width: 100%;
-    background: #b39ddb;
-    color: #0f0f12;
-    border: none;
-    padding: 11px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 700;
-    transition: .15s;
-    margin-top: auto;
-  }
+  .add-btn { width: 100%; background: #b39ddb; color: #0f0f12; border: none; padding: 11px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 700; transition: .15s; margin-top: auto; }
   .add-btn:hover:not(:disabled) { background: #c9b8e8; }
   .add-btn:disabled { background: #33333d; color: #7a7a8a; cursor: not-allowed; }
 
-  /* Корзина */
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); backdrop-filter: blur(2px); display: none; z-index: 20; }
   .overlay.open { display: block; }
   .cart-panel { position: fixed; top: 0; right: -440px; width: 420px; max-width: 100%; height: 100%; background: #14141a; border-left: 1px solid #26262e; z-index: 21; transition: right .25s ease; display: flex; flex-direction: column; }
@@ -150,7 +64,6 @@
   .empty { text-align: center; color: #6a6a78; padding: 50px 0; font-size: 15px; }
   .empty span { font-size: 40px; display: block; margin-bottom: 12px; }
 
-  /* Модалка формы */
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; z-index: 30; padding: 20px; }
   .modal.open { display: flex; }
   .modal-content { background: #17171c; border: 1px solid #26262e; border-radius: 16px; padding: 24px; width: 100%; max-width: 400px; }
@@ -160,21 +73,8 @@
   .form-group input { width: 100%; background: #0f0f12; border: 1px solid #33333d; color: #e8e8ed; padding: 12px; border-radius: 8px; font-size: 15px; outline: none; }
   .form-group input:focus { border-color: #b39ddb; }
   
-  /* Выбор мессенджера */
   .messenger-options { display: flex; gap: 8px; margin-top: 4px; }
-  .messenger-btn {
-    flex: 1;
-    background: #0f0f12;
-    border: 1px solid #33333d;
-    color: #b8b8c2;
-    padding: 10px 0;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-    transition: .15s;
-  }
+  .messenger-btn { flex: 1; background: #0f0f12; border: 1px solid #33333d; color: #b8b8c2; padding: 10px 0; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; text-align: center; transition: .15s; }
   .messenger-btn:hover { border-color: #b39ddb; }
   .messenger-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; }
 
@@ -250,15 +150,15 @@
 
 <script>
 const products = [
-  { id: 1, title: 'Худи oversize чёрное', price: 1999, emoji: '🖤', category: 'Худи', sizes: { S: true, M: true, L: true, XL: false } },
-  { id: 2, title: 'Худи серое меланж', price: 2499, emoji: '🩶', category: 'Худи', sizes: { S: false, M: true, L: true, XL: true } },
-  { id: 3, title: 'Футболка базовая белая', price: 1399, emoji: '🤍', category: 'Футболки', sizes: { S: true, M: true, L: true, XL: true } },
-  { id: 4, title: 'Футболка oversize', price: 1580, emoji: '👕', category: 'Футболки', sizes: { S: true, M: true, L: false, XL: false } },
-  { id: 5, title: 'Джинсы прямые синие', price: 3999, emoji: '👖', category: 'Джинсы', sizes: { S: true, M: true, L: true, XL: true } },
-  { id: 6, title: 'Джинсы чёрные slim', price: 4580, emoji: '🖤', category: 'Джинсы', sizes: { S: true, M: false, L: true, XL: true } },
-  { id: 7, title: 'Куртка-бомбер', price: 7999, emoji: '🧥', category: 'Верхняя одежда', sizes: { S: true, M: true, L: false, XL: true } },
-  { id: 8, title: 'Пальто шерстяное', price: 13000, emoji: '🧥', category: 'Верхняя одежда', sizes: { S: false, M: true, L: true, XL: true } },
-  { id: 9, title: 'Кроссовки белые', price: 8499, emoji: '👟', category: 'Обувь', sizes: { 39: true, 40: true, 41: true, 42: true } },
+  { id: 1, title: 'Худи oversize чёрное', price: 3490, emoji: '🖤', category: 'Худи', sizes: { S: true, M: true, L: true, XL: false } },
+  { id: 2, title: 'Худи серое меланж', price: 3290, emoji: '🩶', category: 'Худи', sizes: { S: false, M: true, L: true, XL: true } },
+  { id: 3, title: 'Футболка базовая белая', price: 1490, emoji: '🤍', category: 'Футболки', sizes: { S: true, M: true, L: true, XL: true } },
+  { id: 4, title: 'Футболка oversize', price: 1790, emoji: '👕', category: 'Футболки', sizes: { S: true, M: true, L: false, XL: false } },
+  { id: 5, title: 'Джинсы прямые синие', price: 4590, emoji: '👖', category: 'Джинсы', sizes: { S: true, M: true, L: true, XL: true } },
+  { id: 6, title: 'Джинсы чёрные slim', price: 4890, emoji: '🖤', category: 'Джинсы', sizes: { S: true, M: false, L: true, XL: true } },
+  { id: 7, title: 'Куртка-бомбер', price: 6990, emoji: '🧥', category: 'Верхняя одежда', sizes: { S: true, M: true, L: false, XL: true } },
+  { id: 8, title: 'Пальто шерстяное', price: 11990, emoji: '🧥', category: 'Верхняя одежда', sizes: { S: false, M: true, L: true, XL: true } },
+  { id: 9, title: 'Кроссовки белые', price: 8990, emoji: '👟', category: 'Обувь', sizes: { 39: true, 40: true, 41: true, 42: true } },
   { id: 10, title: 'Ботинки кожаные', price: 7990, emoji: '🥾', category: 'Обувь', sizes: { 40: true, 41: true, 42: true, 43: true } },
   { id: 11, title: 'Кепка чёрная', price: 1290, emoji: '🧢', category: 'Аксессуары', sizes: { 'One Size': true } },
   { id: 12, title: 'Шарф вязаный', price: 1990, emoji: '🧣', category: 'Аксессуары', sizes: { 'One Size': true } }
