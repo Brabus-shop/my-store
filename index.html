@@ -8,24 +8,28 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: #080808; color: #e8e8e8; min-height: 100vh; overflow-x: hidden; }
   
-  /* НОВЫЙ ФОН С УЗОРАМИ (Сетка и свечение) */
+  /* НОВЫЙ ФОН: Диагональные полосы (Спорт-стайл) */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background-image: 
-      linear-gradient(rgba(255, 51, 51, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 51, 51, 0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
-    background-position: center center;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(255, 51, 51, 0.03) 20px,
+      rgba(255, 51, 51, 0.03) 40px
+    );
     pointer-events: none;
     z-index: 0;
   }
+  
+  /* Легкое свечение сверху для объема */
   body::after {
     content: '';
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle at 50% 0%, rgba(255, 51, 51, 0.08) 0%, transparent 60%);
+    background: radial-gradient(circle at 10% 10%, rgba(255, 51, 51, 0.1) 0%, transparent 50%);
     pointer-events: none;
     z-index: 0;
   }
@@ -57,7 +61,7 @@
   
   .logo-wrapper { display: flex; flex-direction: column; cursor: pointer; }
   .logo { font-weight: 900; font-size: 24px; letter-spacing: 2px; line-height: 1.2; text-transform: uppercase; }
-  .logo span { color: #ff3333; display: none; } /* Скрываем точку */
+  .logo span { display: none; }
   .slogan { font-size: 11px; color: #888; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
   
   .cart-btn { background: #111; color: #fff; border: 1px solid #ff3333; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; transition: all 0.2s; opacity: 1; visibility: visible; text-transform: uppercase;}
@@ -75,7 +79,7 @@
   .hero-tag { display: inline-block; background: transparent; color: #ff3333; padding: 6px 16px; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; border: 1px solid #ff3333; }
   
   .hero-title { font-size: 90px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; letter-spacing: -2px; text-transform: uppercase; color: #fff; }
-  .hero-title span { color: #ff3333; display: none; } /* Скрываем точку */
+  .hero-title span { display: none; }
   
   .hero-subtitle { font-size: 18px; color: #aaa; margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.5; }
   .hero-gratitude { font-size: 14px; color: #ff3333; margin-bottom: 40px; font-style: italic; }
@@ -105,11 +109,11 @@
   .content-section { display: none; animation: fadeUp 0.5s ease-out; }
   .content-section.active { display: block; }
 
-  .about-content { background: rgba(17, 17, 17, 0.8); backdrop-filter: blur(10px); border: 1px solid #222; border-radius: 6px; padding: 40px; max-width: 800px; margin: 0 auto; line-height: 1.8; }
+  .about-content { background: rgba(17, 17, 17, 0.85); backdrop-filter: blur(10px); border: 1px solid #222; border-radius: 6px; padding: 40px; max-width: 800px; margin: 0 auto; line-height: 1.8; }
   .about-title { font-size: 28px; font-weight: 800; margin-bottom: 20px; color: #ff3333; text-transform: uppercase; }
   .about-text { font-size: 16px; color: #bbb; margin-bottom: 15px; }
 
-  .contacts-content { background: rgba(17, 17, 17, 0.8); backdrop-filter: blur(10px); border: 1px solid #222; border-radius: 6px; padding: 40px; max-width: 800px; margin: 0 auto; text-align: center; }
+  .contacts-content { background: rgba(17, 17, 17, 0.85); backdrop-filter: blur(10px); border: 1px solid #222; border-radius: 6px; padding: 40px; max-width: 800px; margin: 0 auto; text-align: center; }
   .contacts-title { font-size: 28px; font-weight: 800; margin-bottom: 20px; color: #ff3333; text-transform: uppercase; }
   .contacts-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
   .contact-link { display: flex; align-items: center; gap: 10px; background: #0a0a0a; padding: 15px 25px; border-radius: 6px; text-decoration: none; color: #fff; font-weight: 700; border: 1px solid #333; transition: all 0.25s; }
@@ -123,7 +127,7 @@
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; align-items: stretch; }
   
-  .card { background: rgba(17, 17, 17, 0.8); backdrop-filter: blur(10px); border: 1px solid #222; border-top: 3px solid #ff3333; border-radius: 6px; display: flex; flex-direction: column; position: relative; transition: all 0.3s ease; cursor: pointer; height: 100%; }
+  .card { background: rgba(17, 17, 17, 0.85); backdrop-filter: blur(10px); border: 1px solid #222; border-top: 3px solid #ff3333; border-radius: 6px; display: flex; flex-direction: column; position: relative; transition: all 0.3s ease; cursor: pointer; height: 100%; }
   .card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 51, 51, 0.2); border-color: #444; }
 
   .card-img { height: 280px; display: flex; align-items: center; justify-content: center; background: #000; overflow: hidden; position: relative; }
