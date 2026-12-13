@@ -27,6 +27,12 @@
 
   /* Шапка */
   header { background: rgba(10, 10, 15, 0.6); backdrop-filter: blur(15px); padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(179, 157, 219, 0.1); position: fixed; top: 0; width: 100%; z-index: 50; }
+  .header-nav { display: flex; gap: 20px; }
+  .header-nav-btn { background: transparent; border: none; color: #b8b8c2; font-size: 15px; font-weight: 600; cursor: pointer; transition: .2s; position: relative; padding: 5px 0; }
+  .header-nav-btn:hover { color: #b39ddb; }
+  .header-nav-btn::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #b39ddb; transition: .2s; }
+  .header-nav-btn:hover::after { width: 100%; }
+  
   .logo-wrapper { display: flex; flex-direction: column; cursor: pointer; transition: transform 0.2s; }
   .logo-wrapper:hover { transform: scale(1.05); }
   .logo { font-weight: 800; font-size: 22px; letter-spacing: 2px; line-height: 1.2; text-shadow: 0 0 10px rgba(179, 157, 219, 0.5); }
@@ -49,12 +55,15 @@
   
   .hero-tag { display: inline-block; background: rgba(179, 157, 219, 0.1); color: #b39ddb; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; border: 1px solid rgba(179, 157, 219, 0.3); transition: all 0.2s; }
   .hero-tag:hover { transform: scale(1.05); background: rgba(179, 157, 219, 0.2); }
-  .hero-title { font-size: 64px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
+  
+  /* Огромное название по центру */
+  .hero-title { font-size: 90px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; letter-spacing: -2px; text-transform: uppercase; }
   .hero-title span { background: linear-gradient(135deg, #b39ddb 0%, #fff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero-subtitle { font-size: 18px; color: #9a9aa8; margin-bottom: 20px; max-width: 550px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  
+  .hero-subtitle { font-size: 18px; color: #9a9aa8; margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.5; }
   .hero-gratitude { font-size: 14px; color: #b39ddb; margin-bottom: 40px; font-style: italic; }
 
-  /* Навигационные кнопки на главном экране */
+  /* Кнопки на главном экране */
   .nav-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 20px; animation: fadeUp 1.2s ease-out; }
   .nav-btn { 
     background: rgba(23, 23, 28, 0.7); 
@@ -74,7 +83,7 @@
   .nav-btn:hover { border-color: #b39ddb; background: rgba(179, 157, 219, 0.1); transform: scale(1.05) translateY(-2px); box-shadow: 0 10px 25px rgba(179, 157, 219, 0.2); }
   .nav-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
-  /* --- ВТОРОЙ ЭКРАН (Навигация) --- */
+  /* --- ВТОРОЙ ЭКРАН (Каталог) --- */
   #catalog-screen { padding: 100px 40px 60px; position: relative; z-index: 1; }
 
   /* Контентные блоки */
@@ -97,12 +106,13 @@
   .contact-link:hover { border-color: #b39ddb; background: #2f2f3a; transform: scale(1.05) translateY(-2px); box-shadow: 0 5px 15px rgba(179, 157, 219, 0.2); }
   .contact-link svg { width: 24px; height: 24px; }
 
-  /* Сетка товаров */
+  /* Фильтры */
   .filters { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
   .filter { background: rgba(23, 23, 28, 0.7); color: #b8b8c2; border: 1px solid #2a2a33; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
   .filter:hover { border-color: #b39ddb; color: #e8e8ed; transform: scale(1.05); }
   .filter.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 600; box-shadow: 0 0 15px rgba(179, 157, 219, 0.4); transform: scale(1.05); }
 
+  /* Сетка товаров */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
   
   .card { 
@@ -117,6 +127,7 @@
     transform: translateY(20px);
     animation: cardFadeIn 0.6s ease forwards;
     transition: all 0.3s ease;
+    cursor: pointer;
   }
   @keyframes cardFadeIn { to { opacity: 1; transform: translateY(0); } }
   .card:hover { border-color: #b39ddb; box-shadow: 0 20px 40px rgba(0,0,0,.8), 0 0 20px rgba(179, 157, 219, 0.2); transform: translateY(-5px) scale(1.02); }
@@ -137,7 +148,44 @@
   .add-btn:hover:not(:disabled) { background: #c9b8e8; box-shadow: 0 0 20px rgba(179, 157, 219, 0.5); transform: scale(1.03); }
   .add-btn:disabled { background: #26262e; color: #5a5a68; cursor: not-allowed; }
 
-  /* Корзина и Модалка */
+  /* --- МОДАЛКА ТОВАРА (WB/Ozon стиль) --- */
+  .product-modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 300; padding: 20px; }
+  .product-modal.open { display: flex; }
+  .product-content { background: #14141a; border: 1px solid rgba(179, 157, 219, 0.3); border-radius: 24px; width: 100%; max-width: 900px; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,.9); display: flex; flex-direction: column; animation: modalFade 0.3s ease-out; }
+  @keyframes modalFade { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  
+  .product-close { position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.5); border: 1px solid #33333d; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 24px; cursor: pointer; transition: .2s; z-index: 10; display: flex; align-items: center; justify-content: center; }
+  .product-close:hover { background: #b39ddb; color: #0f0f12; transform: rotate(90deg) scale(1.1); }
+
+  .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  
+  /* Слайдер с картинками */
+  .product-slider { background: linear-gradient(135deg, #1c1c24, #24242e); padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 24px 0 0 24px; position: relative; min-height: 400px; }
+  .slider-main { font-size: 120px; margin-bottom: 20px; transition: .3s; user-select: none; }
+  .slider-controls { display: flex; align-items: center; gap: 20px; }
+  .slider-arrow { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; transition: .2s; display: flex; align-items: center; justify-content: center; }
+  .slider-arrow:hover { background: #b39ddb; color: #0f0f12; }
+  .slider-dots { display: flex; gap: 8px; font-weight: 700; color: #9a9aa8; }
+  .slider-dots span.active { color: #b39ddb; font-size: 18px; }
+
+  /* Инфо о товаре */
+  .product-info { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+  .product-cat { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #b39ddb; margin-bottom: 10px; font-weight: 700; }
+  .product-title { font-size: 28px; font-weight: 800; margin-bottom: 15px; line-height: 1.2; }
+  .product-price { font-size: 32px; font-weight: 900; color: #fff; margin-bottom: 20px; }
+  .product-desc { font-size: 15px; color: #b8b8c2; line-height: 1.6; margin-bottom: 25px; }
+  
+  .product-sizes-label { font-size: 13px; color: #9a9aa8; margin-bottom: 10px; font-weight: 600; }
+  .product-sizes { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+  .product-size-btn { background: rgba(15, 15, 18, 0.6); color: #e8e8ed; border: 1px solid #33333d; padding: 10px 20px; border-radius: 10px; font-size: 15px; cursor: pointer; transition: all 0.2s; }
+  .product-size-btn:hover:not(.disabled) { border-color: #b39ddb; transform: scale(1.05); }
+  .product-size-btn.active { background: #b39ddb; color: #0f0f12; border-color: #b39ddb; font-weight: 700; transform: scale(1.05); }
+  .product-size-btn.disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
+
+  .product-add-btn { background: #b39ddb; color: #0f0f12; border: none; padding: 18px; border-radius: 14px; font-size: 18px; font-weight: 800; cursor: pointer; transition: all 0.25s; width: 100%; }
+  .product-add-btn:hover { background: #c9b8e8; box-shadow: 0 0 25px rgba(179, 157, 219, 0.5); transform: scale(1.02); }
+
+  /* Корзина */
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.7); backdrop-filter: blur(3px); display: none; z-index: 20; }
   .overlay.open { display: block; }
   .cart-panel { position: fixed; top: 0; right: -440px; width: 420px; max-width: 100%; height: 100%; background: rgba(20, 20, 26, 0.95); backdrop-filter: blur(15px); border-left: 1px solid rgba(179, 157, 219, 0.2); z-index: 100; transition: right .25s ease; display: flex; flex-direction: column; }
@@ -164,10 +212,10 @@
   .empty { text-align: center; color: #6a6a78; padding: 50px 0; font-size: 15px; }
   .empty span { font-size: 40px; display: block; margin-bottom: 12px; }
 
+  /* Модалка оформления заказа */
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
   .modal.open { display: flex; }
   .modal-content { background: rgba(23, 23, 28, 0.85); backdrop-filter: blur(15px); border: 1px solid rgba(179, 157, 219, 0.3); border-radius: 20px; padding: 28px; width: 100%; max-width: 420px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.8), inset 0 0 20px rgba(179, 157, 219, 0.1); animation: modalFade 0.3s ease-out; }
-  @keyframes modalFade { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
   .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #7a7a8a; font-size: 24px; cursor: pointer; transition: .15s; }
   .modal-close:hover { color: #fff; transform: rotate(90deg) scale(1.1); }
   .modal-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
@@ -190,17 +238,27 @@
   .btn-submit { background: #34c759; color: #0f0f12; }
   .btn-submit:hover { background: #4ade6e; box-shadow: 0 0 15px rgba(52, 199, 89, 0.5); transform: scale(1.03); }
 
+  /* Адаптив */
+  @media (max-width: 900px) {
+    .product-grid { grid-template-columns: 1fr; }
+    .product-slider { border-radius: 24px 24px 0 0; min-height: 300px; }
+    .slider-main { font-size: 80px; }
+    .product-info { padding: 30px 20px; }
+  }
   @media (max-width: 768px) {
-    .hero-title { font-size: 42px; }
-    header { padding: 16px 20px; }
+    .hero-title { font-size: 52px; }
+    header { padding: 16px 20px; flex-direction: column; gap: 15px; }
+    .header-nav { gap: 10px; }
     .nav-buttons { flex-direction: column; gap: 10px; width: 100%; max-width: 300px; margin: 20px auto 0; }
     .nav-btn { width: 100%; justify-content: center; }
     .grid { grid-template-columns: 1fr 1fr; gap: 16px; }
     .card-img { height: 160px; font-size: 50px; }
-    #catalog-screen { padding: 90px 20px 40px; }
+    #catalog-screen { padding: 140px 20px 40px; }
+    .hero-content { padding-top: 80px; }
   }
   @media (max-width: 480px) {
     .grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 38px; }
   }
 </style>
 </head>
@@ -213,6 +271,14 @@
     <div class="logo">BRABUS shop</div>
     <div class="slogan">Зимняя коллекция</div>
   </div>
+  
+  <!-- Кнопки навигации в шапке -->
+  <div class="header-nav">
+    <button class="header-nav-btn" onclick="goToTab('products')">Товары</button>
+    <button class="header-nav-btn" onclick="goToTab('about')">О нас</button>
+    <button class="header-nav-btn" onclick="goToTab('contacts')">Контакты</button>
+  </div>
+
   <button class="cart-btn hidden" id="headerCartBtn" onclick="openCart()">
     🛒 Корзина <span class="badge" id="cartCount">0</span>
   </button>
@@ -222,11 +288,11 @@
 <section id="hero-screen" class="screen active">
   <div class="hero-content">
     <div class="hero-tag">Новая коллекция 2026</div>
-    <h1 class="hero-title">Одежда с <span>характером</span></h1>
+    <h1 class="hero-title"><span>BRABUS</span> shop</h1>
     <p class="hero-subtitle">Одевайся стильно этой зимой. Премиальное качество, хорошая посадка и минималистичный дизайн для твоего гардероба.</p>
     <p class="hero-gratitude">Мы очень признательны, что вы выбрали именно наш бренд одежды</p>
     
-    <!-- Кнопки навигации на главном экране -->
+    <!-- Кнопки на главном экране -->
     <div class="nav-buttons">
       <button class="nav-btn" onclick="goToTab('products')">
         <svg viewBox="0 0 24 24"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z"/></svg>
@@ -244,15 +310,13 @@
   </div>
 </section>
 
-<!-- ВТОРОЙ ЭКРАН (Каталог и инфо) -->
+<!-- ВТОРОЙ ЭКРАН (Каталог) -->
 <section id="catalog-screen" class="screen">
-  <!-- Блок товаров -->
   <div id="tab-products" class="content-section active">
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
   </div>
 
-  <!-- Блок О нас -->
   <div id="tab-about" class="content-section">
     <div class="about-content">
       <div class="about-title">BRABUS shop — это больше, чем просто одежда</div>
@@ -262,7 +326,6 @@
     </div>
   </div>
 
-  <!-- Блок Контакты -->
   <div id="tab-contacts" class="content-section">
     <div class="contacts-content">
       <div class="contacts-title">Свяжитесь с нами</div>
@@ -280,6 +343,40 @@
     </div>
   </div>
 </section>
+
+<!-- МОДАЛКА ТОВАРА (WB/Ozon) -->
+<div class="product-modal" id="productModal">
+  <div class="product-content">
+    <button class="product-close" onclick="closeProductModal()">×</button>
+    
+    <div class="product-grid">
+      <!-- Слайдер -->
+      <div class="product-slider">
+        <div class="slider-main" id="sliderMainEmoji">🖤</div>
+        <div class="slider-controls">
+          <button class="slider-arrow" onclick="prevSlide()">‹</button>
+          <div class="slider-dots" id="sliderDots">
+            <span class="active">1</span> <span>/</span> <span>3</span>
+          </div>
+          <button class="slider-arrow" onclick="nextSlide()">›</button>
+        </div>
+      </div>
+
+      <!-- Инфо -->
+      <div class="product-info">
+        <div class="product-cat" id="prodCat">Худи</div>
+        <div class="product-title" id="prodTitle">Худи oversize чёрное</div>
+        <div class="product-price" id="prodPrice">3 490 ₽</div>
+        <div class="product-desc" id="prodDesc">Состав: 100% хлопок. Плотная ткань, оверсайз посадка. Идеально для зимы.</div>
+        
+        <div class="product-sizes-label">Выберите размер:</div>
+        <div class="product-sizes" id="prodSizes"></div>
+        
+        <button class="product-add-btn" onclick="addFromModal()">Добавить в корзину</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 <div class="cart-panel" id="cartPanel">
@@ -349,14 +446,13 @@
 </div>
 
 <script>
-// Управление экранами и вкладками
+// Управление экранами
 function showScreen(screenId) {
   document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
   setTimeout(() => {
     document.getElementById(screenId + '-screen').classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     
-    // Показываем корзину только в каталоге
     const cartBtn = document.getElementById('headerCartBtn');
     if (screenId === 'catalog') {
       cartBtn.classList.remove('hidden');
@@ -366,7 +462,6 @@ function showScreen(screenId) {
   }, 50);
 }
 
-// Переход на второй экран и открытие нужной вкладки
 function goToTab(tabId) {
   showScreen('catalog');
   setTimeout(() => {
@@ -393,18 +488,18 @@ setInterval(createSnow, 200);
 
 // Данные
 const products = [
-  { id: 1, title: 'Худи oversize чёрное', price: 3490, emoji: '🖤', category: 'Худи', sizes: { S: true, M: true, L: true, XL: false } },
-  { id: 2, title: 'Худи серое меланж', price: 3290, emoji: '🩶', category: 'Худи', sizes: { S: false, M: true, L: true, XL: true } },
-  { id: 3, title: 'Футболка базовая белая', price: 1490, emoji: '🤍', category: 'Футболки', sizes: { S: true, M: true, L: true, XL: true } },
-  { id: 4, title: 'Футболка oversize', price: 1790, emoji: '👕', category: 'Футболки', sizes: { S: true, M: true, L: false, XL: false } },
-  { id: 5, title: 'Джинсы прямые синие', price: 4590, emoji: '👖', category: 'Джинсы', sizes: { S: true, M: true, L: true, XL: true } },
-  { id: 6, title: 'Джинсы чёрные slim', price: 4890, emoji: '🖤', category: 'Джинсы', sizes: { S: true, M: false, L: true, XL: true } },
-  { id: 7, title: 'Куртка-бомбер', price: 6990, emoji: '🧥', category: 'Верхняя одежда', sizes: { S: true, M: true, L: false, XL: true } },
-  { id: 8, title: 'Пальто шерстяное', price: 11990, emoji: '🧥', category: 'Верхняя одежда', sizes: { S: false, M: true, L: true, XL: true } },
-  { id: 9, title: 'Кроссовки белые', price: 8990, emoji: '👟', category: 'Обувь', sizes: { 39: true, 40: true, 41: true, 42: true } },
-  { id: 10, title: 'Ботинки кожаные', price: 7990, emoji: '🥾', category: 'Обувь', sizes: { 40: true, 41: true, 42: true, 43: true } },
-  { id: 11, title: 'Кепка чёрная', price: 1290, emoji: '🧢', category: 'Аксессуары', sizes: { 'One Size': true } },
-  { id: 12, title: 'Шарф вязаный', price: 1990, emoji: '🧣', category: 'Аксессуары', sizes: { 'One Size': true } }
+  { id: 1, title: 'Худи oversize чёрное', price: 3490, emoji: '🖤', category: 'Худи', sizes: { S: true, M: true, L: true, XL: false }, desc: 'Состав: 100% хлопок. Плотная ткань, оверсайз посадка. Идеально для зимы.' },
+  { id: 2, title: 'Худи серое меланж', price: 3290, emoji: '🩶', category: 'Худи', sizes: { S: false, M: true, L: true, XL: true }, desc: 'Состав: 80% хлопок, 20% полиэстер. Мягкая ткань, свободный крой.' },
+  { id: 3, title: 'Футболка базовая белая', price: 1490, emoji: '🤍', category: 'Футболки', sizes: { S: true, M: true, L: true, XL: true }, desc: 'Состав: 100% хлопок. Классический крой, идеально подходит под низ.' },
+  { id: 4, title: 'Футболка oversize', price: 1790, emoji: '👕', category: 'Футболки', sizes: { S: true, M: true, L: false, XL: false }, desc: 'Состав: 100% хлопок. Оверсайз крой, стильный принт.' },
+  { id: 5, title: 'Джинсы прямые синие', price: 4590, emoji: '👖', category: 'Джинсы', sizes: { S: true, M: true, L: true, XL: true }, desc: 'Состав: 98% хлопок, 2% эластан. Классический прямой крой.' },
+  { id: 6, title: 'Джинсы чёрные slim', price: 4890, emoji: '🖤', category: 'Джинсы', sizes: { S: true, M: false, L: true, XL: true }, desc: 'Состав: 98% хлопок, 2% эластан. Узкий крой, эластичная ткань.' },
+  { id: 7, title: 'Куртка-бомбер', price: 6990, emoji: '🧥', category: 'Верхняя одежда', sizes: { S: true, M: true, L: false, XL: true }, desc: 'Состав: 100% нейлон. Утеплитель: синтепон. Стильный бомбер.' },
+  { id: 8, title: 'Пальто шерстяное', price: 11990, emoji: '🧥', category: 'Верхняя одежда', sizes: { S: false, M: true, L: true, XL: true }, desc: 'Состав: 70% шерсть, 30% полиэстер. Классическое пальто.' },
+  { id: 9, title: 'Кроссовки белые', price: 8990, emoji: '👟', category: 'Обувь', sizes: { 39: true, 40: true, 41: true, 42: true }, desc: 'Верх: натуральная кожа. Подошва: резина. Универсальные кроссовки.' },
+  { id: 10, title: 'Ботинки кожаные', price: 7990, emoji: '🥾', category: 'Обувь', sizes: { 40: true, 41: true, 42: true, 43: true }, desc: 'Верх: натуральная кожа. Подошва: резина. Прочные ботинки.' },
+  { id: 11, title: 'Кепка чёрная', price: 1290, emoji: '🧢', category: 'Аксессуары', sizes: { 'One Size': true }, desc: 'Состав: 100% хлопок. Регулируемый размер.' },
+  { id: 12, title: 'Шарф вязаный', price: 1990, emoji: '🧣', category: 'Аксессуары', sizes: { 'One Size': true }, desc: 'Состав: 100% акрил. Теплый и мягкий шарф.' }
 ];
 
 const categories = ['Все', ...new Set(products.map(p => p.category))];
@@ -412,6 +507,9 @@ let activeCategory = 'Все';
 let cart = {}; 
 let selectedSizes = {}; 
 let selectedMessenger = 'Telegram'; 
+let currentProduct = null;
+let currentSlide = 0;
+const slideEmojis = ['🖤', '🧥', '👕']; // Эмодзи для слайдера
 
 function renderFilters() {
   document.getElementById('filters').innerHTML = categories.map(c =>
@@ -434,18 +532,18 @@ function renderGrid() {
     const sizesHtml = Object.entries(p.sizes).map(([size, available]) => {
       const isSelected = selectedSizes[p.id] === size;
       return `<button class="size-btn ${available ? '' : 'disabled'} ${isSelected ? 'active' : ''}" 
-              onclick="selectSize(event, ${p.id}, '${size}')" ${available ? '' : 'disabled'}>${size}</button>`;
+              onclick="event.stopPropagation(); selectSize(event, ${p.id}, '${size}')" ${available ? '' : 'disabled'}>${size}</button>`;
     }).join('');
 
     return `
-      <div class="card" style="animation-delay: ${index * 0.1}s;">
+      <div class="card" style="animation-delay: ${index * 0.1}s;" onclick="openProductModal(${p.id})">
         <div class="card-img">${p.emoji}</div>
         <div class="card-body">
           <div class="card-cat">${p.category}</div>
           <div class="card-title">${p.title}</div>
           <div class="card-price">${p.price.toLocaleString('ru-RU')} ₽</div>
-          <div class="sizes" id="sizes-${p.id}">${sizesHtml}</div>
-          <button class="add-btn" onclick="addToCart(${p.id})" ${hasStock ? '' : 'disabled'}>
+          <div class="sizes">${sizesHtml}</div>
+          <button class="add-btn" onclick="event.stopPropagation(); addToCart(${p.id})" ${hasStock ? '' : 'disabled'}>
             ${hasStock ? 'В корзину' : 'Нет в наличии'}
           </button>
         </div>
@@ -456,13 +554,82 @@ function renderGrid() {
 
 function selectSize(event, productId, size) {
   selectedSizes[productId] = size;
-  const container = document.getElementById(`sizes-${productId}`);
+  const container = event.target.closest('.sizes');
   if (container) {
     container.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
     event.target.classList.add('active');
   }
 }
 
+// Открытие модалки товара
+function openProductModal(id) {
+  currentProduct = products.find(p => p.id === id);
+  if (!currentProduct) return;
+  
+  currentSlide = 0;
+  updateSlider();
+
+  document.getElementById('prodCat').textContent = currentProduct.category;
+  document.getElementById('prodTitle').textContent = currentProduct.title;
+  document.getElementById('prodPrice').textContent = currentProduct.price.toLocaleString('ru-RU') + ' ₽';
+  document.getElementById('prodDesc').textContent = currentProduct.desc;
+
+  const sizesHtml = Object.entries(currentProduct.sizes).map(([size, available]) => {
+    const isSelected = selectedSizes[currentProduct.id] === size;
+    return `<button class="product-size-btn ${available ? '' : 'disabled'} ${isSelected ? 'active' : ''}" 
+            onclick="selectModalSize(event, '${size}')" ${available ? '' : 'disabled'}>${size}</button>`;
+  }).join('');
+  document.getElementById('prodSizes').innerHTML = sizesHtml;
+
+  document.getElementById('productModal').classList.add('open');
+}
+
+function closeProductModal() {
+  document.getElementById('productModal').classList.remove('open');
+  currentProduct = null;
+}
+
+// Слайдер
+function updateSlider() {
+  document.getElementById('sliderMainEmoji').textContent = slideEmojis[currentSlide];
+  const dots = document.getElementById('sliderDots');
+  dots.innerHTML = `
+    <span class="${currentSlide === 0 ? 'active' : ''}">1</span> <span>/</span> 
+    <span class="${currentSlide === 1 ? 'active' : ''}">2</span> <span>/</span> 
+    <span class="${currentSlide === 2 ? 'active' : ''}">3</span>
+  `;
+}
+
+function prevSlide() {
+  currentSlide = (currentSlide - 1 + slideEmojis.length) % slideEmojis.length;
+  updateSlider();
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % slideEmojis.length;
+  updateSlider();
+}
+
+function selectModalSize(event, size) {
+  if (!currentProduct) return;
+  selectedSizes[currentProduct.id] = size;
+  document.querySelectorAll('.product-size-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function addFromModal() {
+  if (!currentProduct) return;
+  const size = selectedSizes[currentProduct.id];
+  if (!size) { alert('Пожалуйста, выберите размер!'); return; }
+  
+  const cartKey = `${currentProduct.id}_${size}`;
+  cart[cartKey] = (cart[cartKey] || 0) + 1;
+  updateCart();
+  closeProductModal();
+  openCart();
+}
+
+// Логика корзины
 function addToCart(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;
@@ -591,6 +758,13 @@ async function submitOrder() {
     alert('Ошибка при отправке. Проверьте интернет.');
   }
 }
+
+// Закрытие модалки по клику вне контента
+document.getElementById('productModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeProductModal();
+  }
+});
 
 renderFilters();
 renderGrid();
